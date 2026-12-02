@@ -79,6 +79,26 @@ resource "google_cloud_run_v2_service" "kroger" {
           }
         }
       }
+
+      env {
+        name = "KROGER_TOKEN_URL"
+        value_source {
+          secret_key_ref {
+            secret = "recipe-cost-dev-kroger-token-url"
+            version = "1"
+          }
+        }
+      }
+
+      env {
+        name = "KROGER_API_BASE_URL"
+        value_source {
+          secret_key_ref {
+            secret = "recipe-cost-dev-kroger-api-base-url"
+            version = "1"
+          }
+        }
+      }
     }
   }
 }

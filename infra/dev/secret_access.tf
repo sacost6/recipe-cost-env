@@ -67,3 +67,17 @@ resource "google_secret_manager_secret_iam_member" "kroger_client_secret" {
   role      = "roles/secretmanager.secretAccessor"
   member    = "serviceAccount:${google_service_account.kroger.email}"
 }
+
+resource "google_secret_manager_secret_iam_member" "kroger_api_base_url" {
+  project   = "recipe-515406"
+  secret_id = "recipe-cost-dev-kroger-api-base-url"
+  role      = "roles/secretmanager.secretAccessor"
+  member    = "serviceAccount:${google_service_account.kroger.email}"
+}
+
+resource "google_secret_manager_secret_iam_member" "kroger_token_url" {
+  project   = "recipe-515406"
+  secret_id = "recipe-cost-dev-kroger-token-url"
+  role      = "roles/secretmanager.secretAccessor"
+  member    = "serviceAccount:${google_service_account.kroger.email}"
+}
