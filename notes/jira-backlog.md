@@ -28,7 +28,7 @@
 | E1 | Design system foundations | M | none |
 | E2 | Product-first catalog | L | E1 |
 | E3 | Core workflow and recipe builder | L | E1, E2 |
-| E4 | Recipe costing for home cooks | M–L | E2, E3 |
+| E4 | Recipe costing for home cooks | L | E2, E3 |
 | E5 | Item weights (conversion phase 3) | L | E3 |
 | E6 | Item units (conversion phase 4) | S | E5 |
 | E7 | Receipts and purchases | L | E2 |
@@ -565,7 +565,7 @@ Replace the duplicate formatters.
 
 **Description:**
 - Price each recipe line with the product the cook actually buys.
-- Say plainly when a substitute product or an old price was used.
+- Say plainly when a substitute product or an old price was used, and prompt the cook to update prices over a month old.
 - Show what the cook would pay at the register.
 - Cost of what the recipe uses stays the headline number.
 
@@ -577,6 +577,7 @@ Replace the duplicate formatters.
 - A recipe uses the cook's usual products.
 - A substitute is always labelled.
 - The cost summary shows both cost per serving and the register total.
+- Prices over a month old at the home store are listed on the dashboard, and each can be updated in one tap.
 
 ### E4-1 · Story · Mark my usual product for an ingredient (M)
 
@@ -678,7 +679,7 @@ A preview lists the packages to buy.
 
 **Description:**
 - Each line shows its price date, and "chain price" when the price was recorded for the retailer rather than this store.
-- The summary counts prices older than 90 days.
+- The summary counts prices over a month old.
 
 **Why this design:**
 - "Newest price wins" stays. Prices change over time more than they differ between stores in one chain, and keeping the rule needs no logic change.
@@ -688,7 +689,7 @@ A preview lists the packages to buy.
 **Subtasks:**
 1. **Backend:** include `recordedAt` and whether the price is chain-wide in each line's result.
 2. **Recipe line:** shows "Mar 3 · chain price".
-3. **Summary:** "2 prices are over 90 days old", with the 90 days kept in one constant.
+3. **Summary:** "2 prices are over a month old", with the 30 days kept in one backend constant that E4-7 also uses.
 4. **Tests.**
 
 ### E4-6 · Story · Compare a recipe's cost across my stores (M)
@@ -710,6 +711,37 @@ A preview lists the packages to buy.
 2. **Ranking:** complete stores first, then by total.
 3. **UI:** stores as a list (`ListRow`) with coverage, "3 of 14 priced".
 4. **Tests.**
+
+### E4-7 · Story · Prompt me to update prices over a month old (M)
+
+**As a home cook,** I want to be reminded which prices are out of date, so my recipe costs stay current.
+
+**Description:**
+- A price is out of date when it's the one a recipe would use at a store and it was recorded more than a month ago.
+- Only products the cook's recipes use count: the usual product when one is set (E4-1), otherwise every product linked to an ingredient a recipe uses.
+- **Dashboard:** "4 prices are over a month old" at the home store, listing each product with its last price and date, oldest first. Each row has:
+  - **Update:** opens "Log a price" (E3-1) with the product and store filled in.
+  - **Still $3.29:** records the same price dated today, in one tap.
+- **Recipe page:** a line priced with an out-of-date price shows "Update price" next to its date (E4-5), at whichever store the recipe is priced for.
+
+**Why this design:**
+- **One month:** grocery prices change often, and most home cooks shop at least monthly, so a month-old price can be refreshed on the next trip.
+- **The same threshold as E4-5:** "old" means one thing everywhere in the app.
+- **Home store on the dashboard:** home cooks mostly shop at one store. Old prices at stores they rarely visit would keep nagging, with no trip coming to update them. The recipe page still flags them when that store is selected.
+- **"Still $3.29" logs a new price:** newest price wins, and the history stays true, because the cook saw that price today. No extra "confirmed" column is needed.
+- **In place, not a pop-up or email:** the prompt sits where the cook already looks, and works from the store aisle.
+
+**Subtasks:**
+1. **Threshold:** use E4-5's constant.
+2. **Endpoint:** `GET /api/prices/out-of-date`, for the home store: product, store, last price and date.
+3. **Line results:** each priced line says whether its price is out of date.
+4. **Dashboard panel:** the list, next to "Latest prices", with Update and "Still $X".
+5. **Recipe line:** "Update price" on out-of-date lines.
+6. **Tests:**
+   - 29 and 31 days old.
+   - Only the home store on the dashboard.
+   - Only products recipes use, and only the usual product when one is set.
+   - "Still $3.29" creates a price dated today, and the product leaves the list.
 
 ---
 
