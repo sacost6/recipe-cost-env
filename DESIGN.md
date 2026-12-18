@@ -123,7 +123,7 @@ Measured WCAG 2 contrast. AA needs 4.5:1 for text, and 3:1 for large text and co
 | `muted` on `butter/20` / `butter/30` / `butter/35` over `surface` | 4.91 / 4.70 / 4.60 | AA |
 | `muted` on solid `butter` / `butter/20` over `background` | 3.46 / 4.29 | **Fails AA** |
 | `primary` on `surface` | 4.81 | AA |
-| `primary` on `background` / `bg-primary/5` | 4.08 / 4.49 | **Fails AA**: use `primary-hover` (5.38 / 5.92) |
+| `primary` on `background` / `bg-primary/5` | 4.08 / 4.49 | **Fails AA**: use `primary-hover` (5.38 / 5.92), as the active nav item does |
 | white on `primary` / `primary-hover` | 4.88 / 6.43 | AA |
 | `olive` on `surface` / `background` / `olive/10` | 5.44 / 4.62 / 4.77 | AA |
 | `red-700` on `surface` / `background` / `red-50` | 6.32 / 5.37 / 5.88 | AA |
@@ -553,7 +553,6 @@ These spots break the rules above. Fix them when you touch the file; most belong
 | Danger red used as decoration on "Tap the price…" | `Hero.tsx`, `LandingReceiptStory.tsx` | `text-primary-hover` |
 | `variant="destructive"` uses `red-600`; `outline` is unused | `Button.tsx` | Switch to `red-700` or remove both variants |
 | Control outlined with `border-border` (1.30:1) | `AccountPage.tsx` inputs, `IngredientsPage.tsx` search | `border-input-border` |
-| `text-primary` on `bg-primary/5` (4.49:1) | `Header.tsx` active nav item | `text-primary-hover` |
 | Headings sized with `text-3xl font-semibold`, `text-lg font-semibold` or `text-xl font-semibold` instead of a title role | `RecipePage.tsx`, `RecipeDetailsPage.tsx`, `RecipeList.tsx`, `RecipeIngredientsPane.tsx`, `StoresPage.tsx`, `LoginPage.tsx`, `RegistrationPage.tsx`, the `DeleteButton.tsx` dialog | Page, section or panel title from [3.2](#32-roles) |
 | `text-[10px]` | `Hero.tsx`, `LandingReceiptStory.tsx`, `LandingBenefitsReceipt.tsx`, `OverviewPanels.tsx`, `ProductPriceForm.tsx` | `text-[11px]` |
 | Uppercase tracking other than 0.1em and 0.16em (`0.12em`, `0.14em`, `0.18em`, `tracking-wide`) | Landing components, `IngredientRow.tsx`, `InstructionsEditor.tsx`, `RecipePricingPane.tsx`, `RecipeIngredientsPane.tsx` | Micro label or kicker |
