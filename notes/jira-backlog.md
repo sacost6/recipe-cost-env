@@ -55,6 +55,17 @@ Each Jira summary starts with its draft ID ("E3-1 · …"), so references like "
 | E9 | KAN-12 | E9-1 to E9-11 = KAN-57 to KAN-67 | KAN-290 to KAN-328 |
 | E10 | KAN-13 | E10-1 to E10-8 = KAN-68 to KAN-75 | KAN-329 to KAN-355 |
 
+Added on 2026-12-18 from the [click-through](#click-through-2026-12-18):
+
+| Issue | Key | Subtasks |
+|---|---|---|
+| E5-9 | KAN-356 | KAN-361, KAN-365, KAN-369, KAN-372 |
+| E9-12 | KAN-357 | KAN-362, KAN-366, KAN-370, KAN-373 |
+| E9-13 | KAN-358 | KAN-363, KAN-367, KAN-371, KAN-374 |
+| E9-14 | KAN-359 | KAN-364, KAN-368, KAN-375 |
+| E10-9 | KAN-360 | none |
+| E3-4 (new subtask) | KAN-28 | KAN-376, "Ingredients page form" |
+
 ### Why this order
 
 1. **E1 comes first** because E2 and E3 build the Products page, the "Log a price" drawer, the recipe builder and the recipe drawer. Built on today's mixed styles, each of these would need migrating again later. Ten audit findings also live in shared code, so fixing them once fixes every screen.
