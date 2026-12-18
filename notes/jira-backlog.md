@@ -29,7 +29,7 @@
 | E2 | Product-first catalog | L | E1 |
 | E3 | Core workflow and recipe builder | L | E1, E2 |
 | E4 | Recipe costing for home cooks | L | E2, E3 |
-| E5 | Item weights (conversion phase 3) | L | E3 |
+| E5 | Item weights and refuse (conversion phase 3) | L | E3 |
 | E6 | Item units (conversion phase 4) | S | E5 |
 | E7 | Receipts and purchases | L | E2 |
 | E8 | Product label data (conversion phase 5) | M | E2, E5 |
@@ -59,7 +59,7 @@ Each Jira summary starts with its draft ID ("E3-1 · …"), so references like "
 
 1. **E1 comes first** because E2 and E3 build the Products page, the "Log a price" drawer, the recipe builder and the recipe drawer. Built on today's mixed styles, each of these would need migrating again later. Ten audit findings also live in shared code, so fixing them once fixes every screen.
 2. **E2 comes before the rest of the product work** because it changes the data model under the "Log a price" drawer, product choice, receipts and label data.
-3. **E3 comes before E5 and E6** because those add controls to recipe lines (size picker, "can't convert" drawer) and units to its unit picker. With the builder rebuilt first, they're added once.
+3. **E3 comes before E5 and E6** because those add controls to recipe lines (size picker, "can't convert" drawer, trimmed-weight option) and units to its unit picker. With the builder rebuilt first, they're added once.
 
 ## Fixed once
 
@@ -380,7 +380,7 @@ Replace the duplicate formatters.
 
 **Description:** Make the main loop fast: add a recipe, type its ingredients, log prices from any screen, and fix mistakes. This includes rebuilding the recipe builder for phones and keyboards.
 
-**Why this design:** E5 and E6 add controls to recipe lines: the size picker, the "can't convert" drawer and new units. Rebuilding the builder first means those controls are added once, to the new builder.
+**Why this design:** E5 and E6 add controls to recipe lines: the size picker, the "can't convert" drawer, the trimmed-weight option and new units. Rebuilding the builder first means those controls are added once, to the new builder.
 
 **Done when:**
 - A new user can go from no data to a costed recipe on a phone without leaving the recipe page for more than one price entry.
@@ -745,19 +745,24 @@ A preview lists the packages to buy.
 
 ---
 
-## E5. Item weights (conversion phase 3)
+## E5. Item weights and refuse (conversion phase 3)
 
-**Description:** Price recipes that count items ("1 onion", "1 can tomatoes") against products sold by weight, by volume or by the package.
+**Description:** Price recipes that count items ("1 onion", "1 can tomatoes") against products sold by weight, by volume or by the package. Apply refuse by what a line's amount describes, not by the route it converts through.
 
 **Why this design:**
 - The size and refuse decisions in conversion-gaps-plan.md apply.
 - Item weights follow the same pattern as densities: shared USDA defaults, a user override, and the same order of use. That gives users one rule to learn and reuses the density code.
+- **E5-7 comes before E5-3:** both change the unit graph, and E5-3's item weights join grams as bought. With the edible and as-bought weight nodes in place first, the count edges are added to the right node once.
+
+**Order:** E5-1, E5-2 and E5-7 can run in parallel. E5-3 needs E5-1 and E5-7. E5-8 needs E5-7 and E3-3.
 
 **Done when:**
 - "1 can tomatoes" against a 28 oz can costs one can.
 - "1 onion" against a 3 lb bag costs about 122 g of it.
 - "1 large onion" on one line costs 167 g.
 - A medium banana is priced on 184 g.
+- "1 cup onion" costs the same through USDA's density and through the ingredient's own cup-to-gram conversion.
+- "300 g onion" marked as trimmed is priced on 333 g.
 
 ### E5-1 · Task · Item weight table and shared defaults (M)
 
@@ -806,7 +811,7 @@ Seed shared defaults for global ingredients.
 **As a home cook,** I want "1 onion" priced against a 3 lb bag.
 
 **Description:**
-- The unit graph converts a count to grams, then to the package unit. When the package is sold by volume, it goes through density.
+- The unit graph converts a count to grams as bought (E5-7), then to the package unit. When the package is sold by volume, it goes through density.
 - When a line names no size and the ingredient has no medium, the size rule applies by direction:
   - The larger size when the recipe counts items.
   - The lighter size when the product is sold by the item.
@@ -820,7 +825,7 @@ Seed shared defaults for global ingredients.
 3. **Size rule:** the direction rule when no size is named and there's no medium.
 4. **Missing weight:** report `item_weight` on skipped products, and `itemWeightNeeded` in the backend.
 5. **Conversion check:** includes item-weight routes.
-6. **Tests:** the four "Done when" cases of this epic, plus the direction rule.
+6. **Tests:** the first four "Done when" cases of this epic, plus the direction rule.
 
 ### E5-4 · Story · See and change the item size on a recipe line (M)
 
@@ -864,6 +869,49 @@ Saving creates the user's item weight.
 1. **Section UI:** view, set and change, and "Use USDA's default".
 2. **Status:** from the conversion check, not a separate copy of the rules.
 3. **Tests.**
+
+### E5-7 · Task · Edible and as-bought weights in the unit graph (M)
+
+**Description:** Apply refuse once, where an amount of edible food becomes an amount to buy, whatever route a line takes. Today refuse is folded into the density edge. The ingredient's own conversions are tried before density, so an ingredient with both skips refuse: its "1 cup onion" costs less than another's that converts by density alone.
+- The graph gets two weight nodes, edible grams and grams as bought, joined by one refuse edge: edible grams ÷ (1 − refuse) is grams as bought.
+- Density joins millilitres to edible grams, at USDA's edible g/mL.
+- The ingredient's own conversions between a volume unit and a weight unit join the volume unit to edible grams.
+- Weight units, products and (from E5-3) item weights join grams as bought. The ingredient's other conversions are taken as written.
+
+**Why this design:**
+- **Not refuse on every unit:** "1 onion" and "2 lb potatoes, peeled" already describe what's bought, so refuse would be counted twice.
+- **Not refuse on no unit:** "1 cup diced onion" would be 10% low.
+- **Nodes, not adjusted factors:** where an amount enters the graph says whether it's edible, so a new route can't skip refuse or apply it twice. E5-3's count edges and E5-8's trimmed weights use the same nodes.
+
+**Subtasks:**
+1. **Unit graph:** the edible weight node and the refuse edge. Density moves onto the edible node and is no longer divided by the edible share.
+2. **Own conversions:** volume-to-weight conversions join edible grams.
+3. **Docs:** update the `UnitGraph` remarks and diagram.
+4. **Tests:**
+   - "1 cup onion" costs the same by density and by its own conversion.
+   - Weight against weight is unchanged.
+   - A weight line against a product sold by volume gets the edible volume.
+   - 0% refuse changes nothing.
+
+### E5-8 · Story · Mark a weight as trimmed on a recipe line (S)
+
+**As a home cook,** I want "300 g peeled potatoes" priced on the potatoes I have to buy.
+
+**Description:**
+- Weight lines get "Weighed after peeling or trimming", shown only when the ingredient's refuse is above 0.
+- A marked line starts at edible grams, so 300 g of onion at 10% refuse is priced on 333 g.
+- Lines start unmarked.
+
+**Why this design:**
+- **As bought by default:** a weight can mean either amount, and US home recipes usually give it as bought ("1 lb carrots, peeled"). The plan's "overstate when unsure" rule is for missing data, and here the usual meaning is known.
+- **On the line:** the same ingredient is weighed both ways in different recipes, as with the item size in E5-4.
+
+**Subtasks:**
+1. **Migration:** add `recipe_ingredients.weight_is_edible`, not null, default false.
+2. **Line endpoints and pricing request:** accept and send it.
+3. **Calculator:** a marked weight line starts at edible grams. The flag is ignored on volume and count lines.
+4. **Control:** on the line row and edit drawer from E3-3, next to the size control from E5-4.
+5. **Tests.**
 
 ---
 
