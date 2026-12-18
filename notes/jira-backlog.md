@@ -1243,14 +1243,14 @@ Output: a short decision note.
 ### E9-11 · Task · Text and attribute sweep (S)
 
 **Description:** The audit's remaining Low items:
-- "..." instead of "…"
+- "..." instead of "…", and "Checking your session.." (two dots) in `RequireAuth`, shown on every full page load
 - `tracking-wide` instead of the system's tracking values
 - bold weights on monospaced text
 - missing `name` and `autoComplete="off"` on fields that aren't for login
 - long recipe titles without `text-balance`
 
 **Subtasks:**
-1. **Ellipses:** the files listed in audit Low.
+1. **Ellipses:** the files listed in audit Low, and `RequireAuth`.
 2. **Tracking and mono weights.**
 3. **Field attributes.**
 4. **Recipe titles:** `text-balance break-words`.
