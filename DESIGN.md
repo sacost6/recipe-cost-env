@@ -44,7 +44,7 @@ Measured against frontend `e14e1e5` with Tailwind CSS 4.3.3.
 | `surface` | `bg-surface` | `#fffdf9` | Cards, receipts, header, footer, menus, drawer header. |
 | `ink` | `text-ink`, `bg-ink` | `#1f1a17` | List-row titles, headline figures, quiet links, the pressed filter chip, completed step markers, the `bg-ink/35` scrim. |
 | `text` | `text-text` | `#292620` | Default text and headings. |
-| `muted` | `text-muted` | `#797267` | Labels, meta lines, captions, hints, placeholders. See the [open contrast issue](#24-contrast). |
+| `muted` | `text-muted` | `#70695e` | Labels, meta lines, captions, hints, placeholders. Where it passes AA: see [2.4](#24-contrast). |
 | `border` | `border-border`, `divide-border`, `bg-border` | `#e8dfd3` | Card outlines, dividers, dashed placeholders, progress track. Decorative only. |
 | `input-border` | `border-input-border` | `#857d70` | Outlines of inputs, selects, textareas and search fields. Hover border of filter chips. |
 | `primary` | `bg-primary`, `text-primary`, `border-primary`, `outline-primary`, `ring-primary` | `#c44735` | Primary buttons, accent links, kickers, focus outlines, stamps, the current step, a price that went up. |
@@ -117,9 +117,10 @@ Measured WCAG 2 contrast. AA needs 4.5:1 for text, and 3:1 for large text and co
 | --- | --- | --- |
 | `text` on `background` / `surface` | 12.61 / 14.85 | AAA |
 | `ink` on `surface` | 16.97 | AAA |
-| `muted` on `surface` / white | 4.68 / 4.76 | AA |
-| `muted` on `background` | 3.98 | **Fails AA** (open issue below) |
-| `muted` on `butter/20` / `butter/30` over `surface` | 4.30 / 4.12 | **Fails AA** |
+| `muted` on `surface` / white | 5.34 / 5.42 | AA |
+| `muted` on `background` / the hero panel | 4.53 / 4.63 | AA |
+| `muted` on `butter/20` / `butter/30` / `butter/35` over `surface` | 4.91 / 4.70 / 4.60 | AA |
+| `muted` on solid `butter` / `butter/20` over `background` | 3.46 / 4.29 | **Fails AA** |
 | `primary` on `surface` | 4.81 | AA |
 | `primary` on `background` / `bg-primary/5` | 4.08 / 4.49 | **Fails AA**: use `primary-hover` (5.38 / 5.92) |
 | white on `primary` / `primary-hover` | 4.88 / 6.43 | AA |
@@ -134,7 +135,7 @@ Measured WCAG 2 contrast. AA needs 4.5:1 for text, and 3:1 for large text and co
 
 - Small `text-primary` (links, inline actions) belongs on `surface` or white. On `background` or a tint, use `text-primary-hover`.
 - `border-border` never marks the edge of a control on its own.
-- **Open issue: `text-muted` fails AA on `background` and on butter tints.** The reference screens put muted meta lines, hints and neutral chips straight on the page canvas. Proposed fix: set `--color-muted` to `#70695e`, which lowers OKLCH lightness from 0.555 to 0.525, a barely visible change. It measures 4.53 on `background`, 5.34 on `surface`, 4.70 on `butter/30` and 4.63 on the hero panel. Update this table when the change lands.
+- `text-muted` passes on `background`, `surface`, white and butter tints up to `/35` laid over `surface`. Keep it off solid `butter` and off butter tints laid over `background`.
 
 ## 3. Typography
 
