@@ -466,8 +466,9 @@ A form in a drawer:
 
 - `<Button>` (primary, the default) is the main action of a view or form, at most one per region.
 - `<Button variant="secondary">` is for Cancel and other secondary actions. The compact size is `className="px-4 py-2 text-sm"`.
-- `<Button variant="plain">` is an unstyled base for icon and text buttons. Add your own classes, including `focus-visible:outline-primary`.
-- Deleting goes through `<DeleteButton>`, which opens a confirm dialog with a `bg-red-700 hover:bg-red-800` button. Don't use `variant="destructive"` or `variant="outline"`.
+- The filled variants are at least 44px tall on small screens and 36px from `sm` up (`min-h-11 sm:min-h-9`).
+- `<Button variant="plain">` is a base for icon and text buttons. It carries only the focus outline from [section 6](#6-states); add your own classes.
+- Deleting goes through `<DeleteButton>`, which opens a confirm dialog with a `bg-red-700 hover:bg-red-800` button. Don't use `variant="destructive"`.
 - A quiet link (navigation, item names) is `rounded text-sm font-medium text-ink underline decoration-border underline-offset-4 hover:decoration-ink`. It works on any background.
 - An accent link (a panel action such as "All recipes") is `text-xs font-semibold text-primary underline underline-offset-4 hover:text-primary-hover`. It belongs on `surface`; on `background`, use `text-primary-hover`.
 
@@ -546,12 +547,11 @@ These spots break the rules above. Fix them when you touch the file; most belong
 
 | Problem | Where | Change to |
 | --- | --- | --- |
-| `slate-*` colors | `Button.tsx` (secondary hover, focus ring), `DeleteButton.tsx` (Cancel hover, backdrop), `Header.tsx`, `ProductRow.tsx`, `RecipeIngredientsPane.tsx` | `hover:bg-background`; backdrop `backdrop:bg-ink/35` |
+| `slate-*` colors | `DeleteButton.tsx` (Cancel hover, backdrop), `Header.tsx`, `ProductRow.tsx`, `RecipeIngredientsPane.tsx` | `hover:bg-background`; backdrop `backdrop:bg-ink/35` |
 | `green-50` | `RecipeList.tsx` (row hover), `RecipeIngredientsPane.tsx` | `hover:bg-butter/10` on rows, `hover:bg-background` on buttons |
 | `emerald-*` | `Badge.tsx`, which nothing imports | Delete it, or rebuild it as a status chip |
 | `bg-canvas`, which isn't a token and produces no CSS | `InstructionsEditor.tsx` | `bg-background` |
 | Danger red used as decoration on "Tap the price…" | `Hero.tsx`, `LandingReceiptStory.tsx` | `text-primary-hover` |
-| `variant="destructive"` uses `red-600`; `outline` is unused | `Button.tsx` | Switch to `red-700` or remove both variants |
 | Control outlined with `border-border` (1.30:1) | `AccountPage.tsx` inputs, `IngredientsPage.tsx` search | `border-input-border` |
 | Headings sized with `text-3xl font-semibold`, `text-lg font-semibold` or `text-xl font-semibold` instead of a title role | `RecipePage.tsx`, `RecipeDetailsPage.tsx`, `RecipeList.tsx`, `RecipeIngredientsPane.tsx`, `StoresPage.tsx`, `LoginPage.tsx`, `RegistrationPage.tsx`, the `DeleteButton.tsx` dialog | Page, section or panel title from [3.2](#32-roles) |
 | `text-[10px]` | `Hero.tsx`, `LandingReceiptStory.tsx`, `LandingBenefitsReceipt.tsx`, `OverviewPanels.tsx`, `ProductPriceForm.tsx` | `text-[11px]` |
@@ -559,7 +559,6 @@ These spots break the rules above. Fix them when you touch the file; most belong
 | `font-semibold` or `font-bold` on `font-mono`, which renders at 500 anyway | `OverviewPanels.tsx`, `IngredientDetailsPage.tsx`, `Hero.tsx`, `LandingBenefitsReceipt.tsx`, `RecipePricingPane.tsx` | `font-medium` |
 | Seven label variants (`mb-1 block text-sm`, `font-semibold text-text`, …) | Products forms, `AccountPage.tsx`, `RecipePage.tsx`, `RecipeIngredientsPane.tsx`, `RecipePricingPane.tsx`, `OverviewPanels.tsx`, `IngredientDensityPane.tsx` | Field label in [7.4](#74-forms) |
 | Control variants | `inputClassName` in `products/utils/classNames.ts` (`py-2`, no `text-sm`, no focus ring), `LoginPage.tsx` and `RegistrationPage.tsx` (`bg-background p-2`), `AccountPage.tsx`, the `OverviewPanels.tsx` store picker (`bg-background`), `IngredientDensityPane.tsx` (`bg-surface`) | The `control` string in [7.4](#74-forms); make `inputClassName` hold it |
-| `Button` focus uses `focus:ring`, which also shows on mouse click and sets both `ring` and `ring-2` | `Button.tsx` | The focus-visible outline from [section 6](#6-states) |
 | Cards with `shadow-sm` | `StoresPage.tsx` cards, `RecipePricingPane.tsx`, the `LoginPage.tsx` and `RegistrationPage.tsx` receipts | `receipt-offset-shadow` |
 | Page rhythm off the scale | `OverviewPage.tsx` (`space-y-7`), `RecipePage.tsx` (`space-y-8`) | `space-y-6` |
 | Three periods instead of `…` | `IngredientsPage.tsx`, `IngredientForm.tsx`, `Header.tsx`, `DeleteButton.tsx` and others | `…` |
