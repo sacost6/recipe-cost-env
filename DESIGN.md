@@ -205,7 +205,7 @@ The other leading values in use are `leading-tight` (1.25), `leading-relaxed` (1
 
 - Any number a user reads or compares is `font-mono tabular-nums`: money, unit prices, quantities, counts, and dates in meta lines.
 - An inline value in a receipt row is `font-mono tabular-nums text-text`. The value on the right of a list row is `font-mono text-base font-medium tabular-nums text-ink`. A summary figure is `font-mono text-xl font-medium tabular-nums text-ink`.
-- Format money with `formatCurrency` ([formatters.ts](frontend/src/features/ingredients/utils/formatters.ts)) and unit prices with `formatUnitPrice` ([unitPricing.ts](frontend/src/features/products/utils/unitPricing.ts)). Don't build `$` strings by hand.
+- Format money with `formatMoney`, unit prices with `formatUnitPrice`, store names with `formatStoreLabel` and kitchen quantities with `formatKitchenQuantity`, all in [format.ts](frontend/src/lib/format.ts). Don't build `$` strings by hand.
 - Animated numbers use [`CountUp`](frontend/src/components/CountUp.tsx). Serif headings that can contain digits add `lining-nums`.
 - A missing value is `—`. Loading is `…`, the single character, not three periods. Meta lines separate items with ` · `.
 
