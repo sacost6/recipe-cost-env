@@ -44,7 +44,7 @@ Measured against frontend `e14e1e5` with Tailwind CSS 4.3.3.
 | `surface` | `bg-surface` | `#fffdf9` | Cards, receipts, header, footer, menus, drawer header. |
 | `ink` | `text-ink`, `bg-ink` | `#1f1a17` | List-row titles, headline figures, quiet links, the pressed filter chip, completed step markers, the `bg-ink/35` scrim. |
 | `text` | `text-text` | `#292620` | Default text and headings. |
-| `muted` | `text-muted` | `#797267` | Labels, meta lines, captions, hints, placeholders. See the [open contrast issue](#24-contrast). |
+| `muted` | `text-muted` | `#70695e` | Labels, meta lines, captions, hints, placeholders. Where it passes AA: see [2.4](#24-contrast). |
 | `border` | `border-border`, `divide-border`, `bg-border` | `#e8dfd3` | Card outlines, dividers, dashed placeholders, progress track. Decorative only. |
 | `input-border` | `border-input-border` | `#857d70` | Outlines of inputs, selects, textareas and search fields. Hover border of filter chips. |
 | `primary` | `bg-primary`, `text-primary`, `border-primary`, `outline-primary`, `ring-primary` | `#c44735` | Primary buttons, accent links, kickers, focus outlines, stamps, the current step, a price that went up. |
@@ -63,6 +63,7 @@ These colors are hard-coded in `index.css` rather than being tokens. Use the cla
 | `rgba(31, 26, 23, 0.12)`, ink at 12% | `receipt-offset-shadow` |
 | `#f4ecdf` with a primary glow at 8% | `hero-panel` |
 | `rgba(230, 206, 105, 0.5)`, butter at 50% | `price-row-flash` |
+| `rgba(230, 206, 105, 0.35)`, butter at 35% | Tap highlight (`-webkit-tap-highlight-color` on `html`) |
 | `#f1e9de` | `code` background |
 
 ### 2.2 Status colors
@@ -117,11 +118,12 @@ Measured WCAG 2 contrast. AA needs 4.5:1 for text, and 3:1 for large text and co
 | --- | --- | --- |
 | `text` on `background` / `surface` | 12.61 / 14.85 | AAA |
 | `ink` on `surface` | 16.97 | AAA |
-| `muted` on `surface` / white | 4.68 / 4.76 | AA |
-| `muted` on `background` | 3.98 | **Fails AA** (open issue below) |
-| `muted` on `butter/20` / `butter/30` over `surface` | 4.30 / 4.12 | **Fails AA** |
+| `muted` on `surface` / white | 5.34 / 5.42 | AA |
+| `muted` on `background` / the hero panel | 4.53 / 4.63 | AA |
+| `muted` on `butter/20` / `butter/30` / `butter/35` over `surface` | 4.91 / 4.70 / 4.60 | AA |
+| `muted` on solid `butter` / `butter/20` over `background` | 3.46 / 4.29 | **Fails AA** |
 | `primary` on `surface` | 4.81 | AA |
-| `primary` on `background` / `bg-primary/5` | 4.08 / 4.49 | **Fails AA**: use `primary-hover` (5.38 / 5.92) |
+| `primary` on `background` / `bg-primary/5` | 4.08 / 4.49 | **Fails AA**: use `primary-hover` (5.38 / 5.92), as the active nav item does |
 | white on `primary` / `primary-hover` | 4.88 / 6.43 | AA |
 | `olive` on `surface` / `background` / `olive/10` | 5.44 / 4.62 / 4.77 | AA |
 | `red-700` on `surface` / `background` / `red-50` | 6.32 / 5.37 / 5.88 | AA |
@@ -134,7 +136,7 @@ Measured WCAG 2 contrast. AA needs 4.5:1 for text, and 3:1 for large text and co
 
 - Small `text-primary` (links, inline actions) belongs on `surface` or white. On `background` or a tint, use `text-primary-hover`.
 - `border-border` never marks the edge of a control on its own.
-- **Open issue: `text-muted` fails AA on `background` and on butter tints.** The reference screens put muted meta lines, hints and neutral chips straight on the page canvas. Proposed fix: set `--color-muted` to `#70695e`, which lowers OKLCH lightness from 0.555 to 0.525, a barely visible change. It measures 4.53 on `background`, 5.34 on `surface`, 4.70 on `butter/30` and 4.63 on the hero panel. Update this table when the change lands.
+- `text-muted` passes on `background`, `surface`, white and butter tints up to `/35` laid over `surface`. Keep it off solid `butter` and off butter tints laid over `background`.
 
 ## 3. Typography
 
@@ -203,7 +205,7 @@ The other leading values in use are `leading-tight` (1.25), `leading-relaxed` (1
 
 - Any number a user reads or compares is `font-mono tabular-nums`: money, unit prices, quantities, counts, and dates in meta lines.
 - An inline value in a receipt row is `font-mono tabular-nums text-text`. The value on the right of a list row is `font-mono text-base font-medium tabular-nums text-ink`. A summary figure is `font-mono text-xl font-medium tabular-nums text-ink`.
-- Format money with `formatCurrency` ([formatters.ts](frontend/src/features/ingredients/utils/formatters.ts)) and unit prices with `formatUnitPrice` ([unitPricing.ts](frontend/src/features/products/utils/unitPricing.ts)). Don't build `$` strings by hand.
+- Format money with `formatMoney`, unit prices with `formatUnitPrice`, store names with `formatStoreLabel` and kitchen quantities with `formatKitchenQuantity`, all in [format.ts](frontend/src/lib/format.ts). Don't build `$` strings by hand.
 - Animated numbers use [`CountUp`](frontend/src/components/CountUp.tsx). Serif headings that can contain digits add `lining-nums`.
 - A missing value is `—`. Loading is `…`, the single character, not three periods. Meta lines separate items with ` · `.
 
@@ -464,8 +466,9 @@ A form in a drawer:
 
 - `<Button>` (primary, the default) is the main action of a view or form, at most one per region.
 - `<Button variant="secondary">` is for Cancel and other secondary actions. The compact size is `className="px-4 py-2 text-sm"`.
-- `<Button variant="plain">` is an unstyled base for icon and text buttons. Add your own classes, including `focus-visible:outline-primary`.
-- Deleting goes through `<DeleteButton>`, which opens a confirm dialog with a `bg-red-700 hover:bg-red-800` button. Don't use `variant="destructive"` or `variant="outline"`.
+- The filled variants are at least 44px tall on small screens and 36px from `sm` up (`min-h-11 sm:min-h-9`).
+- `<Button variant="plain">` is a base for icon and text buttons. It carries only the focus outline from [section 6](#6-states); add your own classes.
+- Deleting goes through `<DeleteButton>`, which opens a confirm dialog with a `bg-red-700 hover:bg-red-800` button. Don't use `variant="destructive"`.
 - A quiet link (navigation, item names) is `rounded text-sm font-medium text-ink underline decoration-border underline-offset-4 hover:decoration-ink`. It works on any background.
 - An accent link (a panel action such as "All recipes") is `text-xs font-semibold text-primary underline underline-offset-4 hover:text-primary-hover`. It belongs on `surface`; on `background`, use `text-primary-hover`.
 
@@ -544,25 +547,20 @@ These spots break the rules above. Fix them when you touch the file; most belong
 
 | Problem | Where | Change to |
 | --- | --- | --- |
-| `slate-*` colors | `Button.tsx` (secondary hover, focus ring), `DeleteButton.tsx` (Cancel hover, backdrop), `Header.tsx`, `ProductRow.tsx`, `RecipeIngredientsPane.tsx` | `hover:bg-background`; backdrop `backdrop:bg-ink/35` |
+| `slate-*` colors | `DeleteButton.tsx` (Cancel hover, backdrop), `Header.tsx`, `ProductRow.tsx`, `RecipeIngredientsPane.tsx` | `hover:bg-background`; backdrop `backdrop:bg-ink/35` |
 | `green-50` | `RecipeList.tsx` (row hover), `RecipeIngredientsPane.tsx` | `hover:bg-butter/10` on rows, `hover:bg-background` on buttons |
 | `emerald-*` | `Badge.tsx`, which nothing imports | Delete it, or rebuild it as a status chip |
-| `bg-canvas`, which isn't a token and produces no CSS | `InstructionsEditor.tsx` | `bg-background` |
 | Danger red used as decoration on "Tap the price…" | `Hero.tsx`, `LandingReceiptStory.tsx` | `text-primary-hover` |
-| `variant="destructive"` uses `red-600`; `outline` is unused | `Button.tsx` | Switch to `red-700` or remove both variants |
 | Control outlined with `border-border` (1.30:1) | `AccountPage.tsx` inputs, `IngredientsPage.tsx` search | `border-input-border` |
-| `text-primary` on `bg-primary/5` (4.49:1) | `Header.tsx` active nav item | `text-primary-hover` |
 | Headings sized with `text-3xl font-semibold`, `text-lg font-semibold` or `text-xl font-semibold` instead of a title role | `RecipePage.tsx`, `RecipeDetailsPage.tsx`, `RecipeList.tsx`, `RecipeIngredientsPane.tsx`, `StoresPage.tsx`, `LoginPage.tsx`, `RegistrationPage.tsx`, the `DeleteButton.tsx` dialog | Page, section or panel title from [3.2](#32-roles) |
 | `text-[10px]` | `Hero.tsx`, `LandingReceiptStory.tsx`, `LandingBenefitsReceipt.tsx`, `OverviewPanels.tsx`, `ProductPriceForm.tsx` | `text-[11px]` |
 | Uppercase tracking other than 0.1em and 0.16em (`0.12em`, `0.14em`, `0.18em`, `tracking-wide`) | Landing components, `IngredientRow.tsx`, `InstructionsEditor.tsx`, `RecipePricingPane.tsx`, `RecipeIngredientsPane.tsx` | Micro label or kicker |
 | `font-semibold` or `font-bold` on `font-mono`, which renders at 500 anyway | `OverviewPanels.tsx`, `IngredientDetailsPage.tsx`, `Hero.tsx`, `LandingBenefitsReceipt.tsx`, `RecipePricingPane.tsx` | `font-medium` |
 | Seven label variants (`mb-1 block text-sm`, `font-semibold text-text`, …) | Products forms, `AccountPage.tsx`, `RecipePage.tsx`, `RecipeIngredientsPane.tsx`, `RecipePricingPane.tsx`, `OverviewPanels.tsx`, `IngredientDensityPane.tsx` | Field label in [7.4](#74-forms) |
 | Control variants | `inputClassName` in `products/utils/classNames.ts` (`py-2`, no `text-sm`, no focus ring), `LoginPage.tsx` and `RegistrationPage.tsx` (`bg-background p-2`), `AccountPage.tsx`, the `OverviewPanels.tsx` store picker (`bg-background`), `IngredientDensityPane.tsx` (`bg-surface`) | The `control` string in [7.4](#74-forms); make `inputClassName` hold it |
-| `Button` focus uses `focus:ring`, which also shows on mouse click and sets both `ring` and `ring-2` | `Button.tsx` | The focus-visible outline from [section 6](#6-states) |
 | Cards with `shadow-sm` | `StoresPage.tsx` cards, `RecipePricingPane.tsx`, the `LoginPage.tsx` and `RegistrationPage.tsx` receipts | `receipt-offset-shadow` |
 | Page rhythm off the scale | `OverviewPage.tsx` (`space-y-7`), `RecipePage.tsx` (`space-y-8`) | `space-y-6` |
 | Three periods instead of `…` | `IngredientsPage.tsx`, `IngredientForm.tsx`, `Header.tsx`, `DeleteButton.tsx` and others | `…` |
-| Unused CSS | `.counter` and the unused `--accent`, `--accent-bg`, `--accent-border`, `--social-bg`, `--shadow`, `--border` in `index.css` | Delete them |
 
 This command prints every off-palette color, every `text-[10px]` and every `bg-canvas` left in the source. It prints nothing once those rows are fixed, so it can become the CI check the UX plan asks for:
 
