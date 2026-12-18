@@ -1,6 +1,6 @@
 # Recipe Cost: Jira backlog (draft)
 
-**Status:** draft for review. Nothing is in Jira yet. Target: project **KAN**.
+**Status:** created in Jira project **KAN** on 2026-12-17 (KAN-4 to KAN-355). Jira is now the source of truth; see [Jira keys](#jira-keys). This file keeps the reasoning behind each issue.
 
 **Baseline:** frontend `e14e1e5`, backend `6a49c55`, pricing-service `96b2d31`, kroger-service `a50cef9`, plus the uncommitted conversion work (phases 0 to 2 of [conversion-gaps-plan.md](conversion-gaps-plan.md)).
 
@@ -37,6 +37,23 @@
 | E10 | Build health, CI and release | M | All |
 
 E1 and the backend tasks of E2 (E2-1, E2-4) can run in parallel.
+
+### Jira keys
+
+Each Jira summary starts with its draft ID ("E3-1 · …"), so references like "the E3-1 drawer" can be searched for. KAN has no Bug type, so the draft's Bugs are Tasks labelled `bug`. Sizes are labels: `size-s`, `size-m`, `size-l`.
+
+| Epic | Epic key | Stories, tasks and bugs | Subtasks |
+|---|---|---|---|
+| E1 | KAN-4 | E1-1 to E1-6 = KAN-14 to KAN-19 | KAN-76 to KAN-109 |
+| E2 | KAN-5 | E2-1 to E2-5 = KAN-20 to KAN-24 | KAN-110 to KAN-138 |
+| E3 | KAN-6 | E3-1 to E3-7 = KAN-25 to KAN-31 | KAN-139 to KAN-180 |
+| E4 | KAN-7 | E4-1 to E4-7 = KAN-32 to KAN-38 | KAN-181 to KAN-215 |
+| E5 | KAN-8 | E5-1 to E5-8 = KAN-39 to KAN-46 | KAN-216 to KAN-252 |
+| E6 | KAN-9 | E6-1 to E6-2 = KAN-47 to KAN-48 | KAN-253 to KAN-259 |
+| E7 | KAN-10 | E7-1 to E7-4 = KAN-49 to KAN-52 | KAN-260 to KAN-276 |
+| E8 | KAN-11 | E8-1 to E8-4 = KAN-53 to KAN-56 | KAN-277 to KAN-289 |
+| E9 | KAN-12 | E9-1 to E9-11 = KAN-57 to KAN-67 | KAN-290 to KAN-328 |
+| E10 | KAN-13 | E10-1 to E10-8 = KAN-68 to KAN-75 | KAN-329 to KAN-355 |
 
 ### Why this order
 
