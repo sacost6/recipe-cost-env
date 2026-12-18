@@ -561,7 +561,6 @@ These spots break the rules above. Fix them when you touch the file; most belong
 | Cards with `shadow-sm` | `StoresPage.tsx` cards, `RecipePricingPane.tsx`, the `LoginPage.tsx` and `RegistrationPage.tsx` receipts | `receipt-offset-shadow` |
 | Page rhythm off the scale | `OverviewPage.tsx` (`space-y-7`), `RecipePage.tsx` (`space-y-8`) | `space-y-6` |
 | Three periods instead of `…` | `IngredientsPage.tsx`, `IngredientForm.tsx`, `Header.tsx`, `DeleteButton.tsx` and others | `…` |
-| Unused CSS | `.counter` and the unused `--accent`, `--accent-bg`, `--accent-border`, `--social-bg`, `--shadow`, `--border` in `index.css` | Delete them |
 
 This command prints every off-palette color, every `text-[10px]` and every `bg-canvas` left in the source. It prints nothing once those rows are fixed, so it can become the CI check the UX plan asks for:
 
