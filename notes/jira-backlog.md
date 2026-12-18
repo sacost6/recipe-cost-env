@@ -1201,11 +1201,12 @@ Output: a short decision note.
 - Move the Stores page, the Account page, the dashboard panels and the ingredient search field onto the E1 components.
 - Clear the remaining DESIGN.md §9 rows: off-palette colors, heading roles, label and control variants, `shadow-sm` cards, page spacing.
 - On the dashboard, drop the store from "Latest prices", since the store picker already filters it (ux #12).
+- On the dashboard, show counts as plain numbers: `OverviewPanels` passes `padded` to `CountUp`, so one recipe reads "01".
 
 **Subtasks:**
 1. **Stores page.**
 2. **Account page.**
-3. **Dashboard panels:** including the store picker and "Latest prices".
+3. **Dashboard panels:** including the store picker, "Latest prices" and unpadded counts.
 4. **Ingredients page search:** use `Input`, which gives it the `input-border` outline (Medium #8).
 5. **Off-palette colors:** run the DESIGN.md §9 check until it prints nothing.
 
