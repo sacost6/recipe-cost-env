@@ -1159,7 +1159,9 @@ Output: a short decision note.
 
 ### E9-5 · Bug · After logging in, users don't return to the page they asked for (S)
 
-**Description:** `RequireAuth` redirects to `/login` without the requested page, so after logging in, users always land on the dashboard.
+**Description:**
+- `RequireAuth` redirects to `/login` without the requested page.
+- After logging in or registering, users always land on `/ingredients` (`LoginPage` and `RegistrationPage` both redirect there), so a new user never sees the dashboard and its setup checklist.
 
 **Subtasks:**
 1. **`RequireAuth`:** pass `state={{ from: location }}`.
