@@ -550,7 +550,6 @@ These spots break the rules above. Fix them when you touch the file; most belong
 | `slate-*` colors | `DeleteButton.tsx` (Cancel hover, backdrop), `Header.tsx`, `ProductRow.tsx`, `RecipeIngredientsPane.tsx` | `hover:bg-background`; backdrop `backdrop:bg-ink/35` |
 | `green-50` | `RecipeList.tsx` (row hover), `RecipeIngredientsPane.tsx` | `hover:bg-butter/10` on rows, `hover:bg-background` on buttons |
 | `emerald-*` | `Badge.tsx`, which nothing imports | Delete it, or rebuild it as a status chip |
-| `bg-canvas`, which isn't a token and produces no CSS | `InstructionsEditor.tsx` | `bg-background` |
 | Danger red used as decoration on "Tap the price…" | `Hero.tsx`, `LandingReceiptStory.tsx` | `text-primary-hover` |
 | Control outlined with `border-border` (1.30:1) | `AccountPage.tsx` inputs, `IngredientsPage.tsx` search | `border-input-border` |
 | Headings sized with `text-3xl font-semibold`, `text-lg font-semibold` or `text-xl font-semibold` instead of a title role | `RecipePage.tsx`, `RecipeDetailsPage.tsx`, `RecipeList.tsx`, `RecipeIngredientsPane.tsx`, `StoresPage.tsx`, `LoginPage.tsx`, `RegistrationPage.tsx`, the `DeleteButton.tsx` dialog | Page, section or panel title from [3.2](#32-roles) |
