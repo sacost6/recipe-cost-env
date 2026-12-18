@@ -1175,14 +1175,14 @@ Output: a short decision note.
 - "Change email" looks clickable but does nothing.
 - "Add a product" on an ingredient row looks like an action but is plain text.
 - The empty recipe list's "Go to ingredients" competes with "Add recipe", and the search field shows with no recipes.
-- The ingredient page may still show two "Add product" buttons (ux #9).
+- An ingredient with no products shows two "Add product" buttons, one in the Products card and one under Costing status (ux #9, confirmed on 2026-12-18). At 1280px the Products card's button wraps onto two lines.
 
 **Subtasks:**
 1. **Footer:** real links for signed-in users; "How it works" and a `/privacy` page for signed-out users.
 2. **"Change email":** hide it until it's built.
 3. **"Add a product":** make it a real action.
 4. **Recipe empty state:** one action, and no search field until recipes exist.
-5. **ux #9:** check it, and fix it if it's still present.
+5. **ux #9:** keep one "Add product" button, on one line.
 
 ### E9-7 · Story · Keep search and filters in the URL (S)
 
