@@ -101,6 +101,34 @@ Audit and ux-fixes items that a bigger issue closes, so none of them is fixed tw
 | ux #12 formatting, landing page | E1-6, E9-10 |
 | Pricing: `missing_price` names an unordered `candidates[0]` | E4-2 |
 
+## Click-through, 2026-12-18
+
+A Playwright run of the uncommitted work on the local stack, against the dev database, at 1280px and 390px. The full flow works and the costs checked out by hand. Each finding went to an existing issue where one already rewrites that code, and to a new issue otherwise.
+
+| Finding | Goes to |
+|---|---|
+| A $0.00 price is accepted and counts as priced | E9-2 |
+| Prices can't be edited or deleted | E3-2 |
+| An empty recipe reads "$0.00 · Complete" | E9-1 |
+| Recipe builder overflows its card at 1280px and 390px | E3-3 |
+| The recipe builder keeps the last ingredient and unit selected after adding a line | E3-3 (updated) |
+| The products table at 390px | E2-2 |
+| "Log a price" doesn't preselect the user's only store | E3-1 |
+| The dashboard checklist's order | E3-6 |
+| The ingredient dropdown isn't sorted | E3-4 |
+| "Add ingredient" refuses to save without a price | E3-4 (updated) |
+| Login and registration land on `/ingredients`, and ignore the page asked for | E9-5 (updated) |
+| The Privacy link is `#privacy` | E9-6 |
+| Two "Add product" buttons on an ingredient with no products, and one wraps | E9-6 (updated) |
+| Dashboard counts show as "01" | E9-8 (updated) |
+| "Checking your session.." | E9-11 (updated) |
+| The Stores count stays 0 after adding a store; lists are fetched many times per page | E9-12 (new) |
+| Ingredient names are rewritten in title case | E9-13 (new) |
+| The retailer list sorts capitals first and includes non-US retailers | E9-14 (new) |
+| No way to enter a density when USDA has no match | E5-9 (new) |
+| The local pricing service gets an empty USDA key | E10-9 (new, fixed) |
+| ZIP isn't required when adding a store | Not a bug: `OptionalStoreLocationRegion` made `postal_code` optional on purpose |
+
 ---
 
 ## E1. Design system foundations
