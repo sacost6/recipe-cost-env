@@ -16,6 +16,11 @@ This plan closes the gaps that stop recipe lines from being costed when a recipe
   - **USDA's figure matches how the item is sold:** use it. This is most produce, including pineapple, which is sold with its crown.
   - **The store already removed the waste:** refuse is 0. This covers shelled almonds and skinless chicken thighs, and USDA portions that already describe the whole item, like eggplant and whole potatoes.
   - **Partly trimmed produce** (broccoli crowns, cauliflower heads): use the USDA Food Buying Guide's figure for the form sold. Until one is sourced, these get no shared default, so recipes prompt the user for density.
+  - **Which recipe amounts are edible:** refuse is applied once, where an amount of edible food becomes an amount to buy. What a line's amount describes decides this, not the route it converts through.
+    - **Volume is always edible**, because a whole onion doesn't fit in a cup. This includes the ingredient's own volume-to-weight conversions, which are skipping refuse today.
+    - **Count is always the whole item.** Item weights are stored as purchased, so refuse is already in them.
+    - **Weight is as bought by default**, as US home recipes write it ("1 lb carrots, peeled"). A line can mark its weight as trimmed ("300 g peeled potatoes"), and then refuse applies.
+    - **Not one rule for every unit:** refuse on every unit would count it twice for "1 onion", and on none would price "1 cup diced onion" 10% low.
 - **"ea" lines:** no review prompt when specific item units (clove, head, bunch, stick, slice, stalk) ship. They ship before release, so no real recipe will have old "ea" lines to review.
 - **Product-level data:** a product's own label values (from USDA Branded Foods) are only used after the user confirms them.
 - **Kroger:** no new Kroger API usage. See [Kroger dependency](#kroger-dependency).
@@ -28,6 +33,7 @@ This plan closes the gaps that stop recipe lines from being costed when a recipe
 | USDA gram weights are for the edible part only (refuse) | A medium banana is 118 g peeled but 184 g as bought, so costing on 118 g is 36% low | 2 |
 | Ingredient conversions don't chain through standard units | A cup-to-gram conversion doesn't price a product sold in pounds | 2 |
 | Count against weight or volume | "1 onion" against a 3 lb bag; "1 can tomatoes" against a 28 oz can | 3 |
+| Refuse follows the route, not what the amount describes | "1 cup onion" skips refuse when the ingredient has its own cup-to-gram conversion; "300 g peeled potatoes" can't be marked as trimmed | 3 |
 | Item units the app can't express, and silent mis-costs | "2 cloves garlic" entered as "2 ea" is priced as 2 heads | 4 |
 | Foods with no usable USDA volume portion | Foundation entries list only a serving size; Branded data isn't searched | 5 |
 | One density per ingredient | Packed and loose brown sugar share a value | 6 |
@@ -161,7 +167,7 @@ Medium. Phases 3 to 5 build on it.
   - `pricing-service/Integrations/UsdaRefuseData.json` (79 KB, built into the service) holds the 1,944 SR28 foods with refuse above 0, by NDB number. The other foods have none. Rebuild it with `python -I pricing-service/scripts/build_usda_refuse_data.py <sr28-dir>`.
   - Density suggestions now include `ndbNumber`, `refusePercent` and `refuseDescription`. Only SR Legacy foods have an NDB number, so survey (FNDDS) and Foundation foods get 0%.
   - `ingredient_densities` gains `refuse_percent` (0 up to 99.99) and `refuse_description`. Existing densities get 0%, so their costs don't change.
-  - Pricing adds refuse only when it converts by density. The ingredient's own conversions are taken as written.
+  - Pricing adds refuse only when it converts by density. The ingredient's own conversions are taken as written. Phase 3 changes this; see the refuse decision.
 - **Shared ingredients and defaults:**
   - Migration `1793800000000-SharedDensitiesAndRefuse` allows density rows with no owner, at most one per ingredient, and adds the refuse columns.
   - Migration `1793900000000-SeedSharedIngredientDefaults` creates the 70 shared ingredients and 54 densities from `backend/src/migrations-v2/data/shared-ingredient-defaults-2026-12.ts`, which is generated from `densities.csv` (see the README in `backend/data/ingredient_defaults/`).
@@ -208,6 +214,8 @@ Medium. Phases 3 to 5 build on it.
 
 Medium to large.
 
+- [ ] Calculator: give the unit graph two weight nodes, edible grams and grams as bought, joined by one refuse edge, in place of the refuse folded into density. Density and the ingredient's own volume-to-weight conversions join edible grams. Weight units, products and item weights join grams as bought. Do this before the count edges, so they're added to the right node once.
+- [ ] Recipe line: "Weighed after peeling or trimming" on weight lines, shown only when the ingredient's refuse is above 0. A marked line starts at edible grams. Lines start unmarked.
 - [ ] Data: `ingredient_item_weights`, holding either "1 each is one whole package" or a weight in grams as purchased, with its source (USDA portion and refuse, or typed). Shared defaults for global ingredients, with per-user overrides.
 - [ ] USDA: offer SR Legacy per-item portions (sizes, slices, sticks) with refuse applied and shown. The default size follows the item size decision.
 - [ ] Calculator: count → grams → the package unit, through density when the package is sold by volume. Report `itemWeightNeeded` like `densityNeeded`.
@@ -216,7 +224,7 @@ Medium to large.
 - [ ] Recipe builder: "Can't convert ea…" opens a drawer offering one whole package, a USDA size, or typed grams.
 - [ ] Ingredient page: an "Item weight" section next to density, with the same status rules.
 
-**Done when** "1 can tomatoes" against a 28 oz can costs one can, "1 onion" against a 3 lb bag costs about 122 g of it, "1 large onion" on one line costs 167 g, and a medium banana is priced on 184 g.
+**Done when** "1 can tomatoes" against a 28 oz can costs one can, "1 onion" against a 3 lb bag costs about 122 g of it, "1 large onion" on one line costs 167 g, and a medium banana is priced on 184 g. "1 cup onion" costs the same through USDA's density and through the ingredient's own cup-to-gram conversion, and "300 g onion" marked as trimmed is priced on 333 g.
 
 **Known weak spots in USDA's per-item data**, from a sample of 41 ingredients that recipes usually count:
 
