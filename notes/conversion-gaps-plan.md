@@ -16,7 +16,7 @@ This plan closes the gaps that stop recipe lines from being costed when a recipe
   - **USDA's figure matches how the item is sold:** use it. This is most produce, including pineapple, which is sold with its crown.
   - **The store already removed the waste:** refuse is 0. This covers shelled almonds and skinless chicken thighs, and USDA portions that already describe the whole item, like eggplant and whole potatoes.
   - **Partly trimmed produce** (broccoli crowns, cauliflower heads): use the USDA Food Buying Guide's figure for the form sold. Until one is sourced, these get no shared default, so recipes prompt the user for density.
-- **Existing "ea" lines:** when specific item units (clove, head, bunch, stick, slice, stalk) ship, users are prompted to review "ea" lines where the meaning is ambiguous.
+- **"ea" lines:** no review prompt when specific item units (clove, head, bunch, stick, slice, stalk) ship. They ship before release, so no real recipe will have old "ea" lines to review.
 - **Product-level data:** a product's own label values (from USDA Branded Foods) are only used after the user confirms them.
 - **Kroger:** no new Kroger API usage. See [Kroger dependency](#kroger-dependency).
 
@@ -229,14 +229,13 @@ Medium to large.
 
 ## Phase 4: item units
 
-Medium.
+Small.
 
 - [ ] Add count units: clove, head, bunch, stick, slice, and stalk (also called a rib).
 - [ ] Item weights per ingredient and unit: garlic clove 3 g from USDA, with the head entered by the user; celery stalk 40 g from USDA and bunch 1 lb from store listings.
 - [ ] Calculator: convert count to count by multiplying only between "ea" and "doz". Specific units such as clove and head go through grams.
-- [ ] Review prompt: flag existing "ea" lines whose ingredient has a specific item unit with a known weight. Show "Check unit" on the line and a count of lines to review on the recipe and the dashboard. The flag clears when the user picks a unit or confirms "ea".
 
-**Done when** "2 cloves garlic" against garlic sold by the head is priced by weight, and every flagged "ea" line has been reviewed or confirmed.
+**Done when** "2 cloves garlic" against garlic sold by the head is priced by weight.
 
 ## Phase 5: product-specific data
 
