@@ -1266,6 +1266,20 @@ Output: a short decision note.
 3. **Duplicate fetches:** measure them in a production build, and share the store list between the components that each fetch it.
 4. **Tests.**
 
+### E9-13 · Bug · Ingredient names are rewritten in title case (S)
+
+**Description:**
+- `ingredient.service.ts` saves every new name through `toTitleCase`, which lowercases it first: "Cocoa nibs" becomes "Cocoa Nibs", "BBQ sauce" becomes "Bbq Sauce", and "half-and-half" becomes "Half-And-Half".
+- Shared ingredients use sentence case ("All-purpose flour"), so the user's own ingredients look different next to them.
+
+**Why this design:** the title-casing also does a job. The unique indexes on `(user_id, name)` and `(name)` are case-sensitive, so it's what stops "onion" and "Onion" from both being saved. Case-insensitive indexes do that job without rewriting names.
+
+**Subtasks:**
+1. **Save names as typed:** trimmed, with repeated spaces collapsed.
+2. **Database:** replace `uq_ingredients_private_name` and `uq_ingredients_shared_name` with indexes on `lower(name)`.
+3. **Sort:** order ingredient lists by `lower(name)`. The dev database sorts by byte order, which title-casing hides today (see E9-14).
+4. **Tests:** "BBQ sauce" stays as typed; "onion" and "Onion" can't both exist.
+
 
 ---
 
