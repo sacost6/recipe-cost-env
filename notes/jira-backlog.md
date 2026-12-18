@@ -55,7 +55,7 @@ Each Jira summary starts with its draft ID ("E3-1 · …"), so references like "
 | E9 | KAN-12 | E9-1 to E9-11 = KAN-57 to KAN-67 | KAN-290 to KAN-328 |
 | E10 | KAN-13 | E10-1 to E10-8 = KAN-68 to KAN-75 | KAN-329 to KAN-355 |
 
-Added on 2026-12-18 from the [click-through](#click-through-2026-12-18):
+Added on 2026-12-18 (all but E10-10 come from the [click-through](#click-through-2026-12-18)):
 
 | Issue | Key | Subtasks |
 |---|---|---|
@@ -64,6 +64,7 @@ Added on 2026-12-18 from the [click-through](#click-through-2026-12-18):
 | E9-13 | KAN-358 | KAN-363, KAN-367, KAN-371, KAN-374 |
 | E9-14 | KAN-359 | KAN-364, KAN-368, KAN-375 |
 | E10-9 | KAN-360 | none |
+| E10-10 | KAN-377 | KAN-378 to KAN-383 |
 | E3-4 (new subtask) | KAN-28 | KAN-376, "Ingredients page form" |
 
 ### Why this order
