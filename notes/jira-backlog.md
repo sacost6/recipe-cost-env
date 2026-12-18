@@ -913,6 +913,25 @@ Saving creates the user's item weight.
 4. **Control:** on the line row and edit drawer from E3-3, next to the size control from E5-4.
 5. **Tests.**
 
+### E5-9 · Story · Enter a density by hand when USDA has no match (M)
+
+**As a home cook,** I want to type in what a cup of my ingredient weighs when USDA doesn't list it.
+
+**Description:**
+- The density drawer gets "Enter it yourself": "1 [cup ▾] weighs [ ] g".
+- The ingredient page and recipe lines show the source as "Entered by you", next to "USDA default" and confirmed USDA portions.
+- Today a density can only come from a USDA portion: `saveIngredientDensitySchema` requires `fdcId` and `portionId`. USDA has no cocoa nibs, and its top result is "Oil, cocoa butter", so the only way to price that line is to confirm the wrong food.
+
+**Why this design:**
+- A cook can weigh a cup on a kitchen scale in a minute, and that's more accurate than a near-miss USDA food.
+- It sits in E5 because E5 reworks the same drawer and the same ingredient page sections.
+
+**Subtasks:**
+1. **Backend:** accept a volume unit and a weight in grams as well as a USDA portion, and record the source.
+2. **Drawer:** the "Enter it yourself" form, with field errors.
+3. **Source label:** "Entered by you" on the ingredient page and recipe lines.
+4. **Tests.**
+
 ---
 
 ## E6. Item units (conversion phase 4)
