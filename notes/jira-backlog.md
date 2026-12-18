@@ -1044,13 +1044,14 @@ Output: a short decision note.
 
 ### E9-2 · Bug · $0.00 prices count as real prices (S)
 
-**Description:** The backend accepts a price of 0. Kosher salt at $0.00/g shows as "Best price" and counts as priced (H4). E3-1 already blocks $0.00 in the form, so this issue covers the backend and existing data.
+**Description:** The backend accepts a price of 0. Kosher salt at $0.00/g shows as "Best price" and counts as priced (H4). E3-1 already blocks $0.00 in the form, so this issue covers the backend.
+
+**Why this design:** with no real data to clean up, stopping $0 from being stored is enough. The screens need no special case for it.
 
 **Subtasks:**
-1. **Backend:** require a manual price above 0 in the schema.
-2. **Best price:** ignore zero prices in `useIngredientPriceOverview`.
-3. **Recipe line:** a $0.00 cost shows "$0.00 price. Check it."
-4. **Tests.**
+1. **Schema:** require a price above 0, for manual and Kroger prices alike.
+2. **Database:** change `chk_product_price_nonnegative` from `price >= 0` to `price > 0`. The migration deletes any $0 rows first, so it runs on test databases.
+3. **Tests.**
 
 ### E9-3 · Bug · Price failures repeat on every row and can't be retried (S)
 
