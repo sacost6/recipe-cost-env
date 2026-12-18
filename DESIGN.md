@@ -63,6 +63,7 @@ These colors are hard-coded in `index.css` rather than being tokens. Use the cla
 | `rgba(31, 26, 23, 0.12)`, ink at 12% | `receipt-offset-shadow` |
 | `#f4ecdf` with a primary glow at 8% | `hero-panel` |
 | `rgba(230, 206, 105, 0.5)`, butter at 50% | `price-row-flash` |
+| `rgba(230, 206, 105, 0.35)`, butter at 35% | Tap highlight (`-webkit-tap-highlight-color` on `html`) |
 | `#f1e9de` | `code` background |
 
 ### 2.2 Status colors
