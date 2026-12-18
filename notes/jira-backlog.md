@@ -1251,6 +1251,22 @@ Output: a short decision note.
 3. **Field attributes.**
 4. **Recipe titles:** `text-balance break-words`.
 
+### E9-12 · Bug · Nav counts go stale, and every page change downloads three full lists (M)
+
+**Description:**
+- `Header` fetches the full ingredient, recipe and store lists on every navigation (`location.key`), only to count them.
+- So the counts only change when the page does. After adding a store on the Stores page, the nav still says "Stores 0" until you go to another page.
+- Pages also fetch their own copies of the same lists. Over a couple of page loads, the click-through counted 11 store-list, 9 ingredient-list and 9 recipe-list requests. StrictMode runs effects twice in development, so a production build makes about half as many, which is still several per page.
+
+**Why this design:** counting needs one small query, not three full lists, and the counts only change when the user creates or deletes something.
+
+**Subtasks:**
+1. **Counts endpoint:** returns the three counts in one query.
+2. **Header:** loads the counts once per session, and refreshes them after a create or delete.
+3. **Duplicate fetches:** measure them in a production build, and share the store list between the components that each fetch it.
+4. **Tests.**
+
+
 ---
 
 ## E10. Build health, CI and release
