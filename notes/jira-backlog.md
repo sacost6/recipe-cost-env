@@ -211,7 +211,7 @@ This is audit H10.
 
 **Subtasks:**
 1. **`Button`:** focus-visible outline per DESIGN.md §6; `min-h-11 sm:min-h-9`; remove the unused `outline` variant; make `destructive` red-700.
-2. **`RowActionsMenu`:** always visible at about 60% opacity, 100% on hover; 44px on touch.
+2. **`RowActionsMenu`:** always visible at 75% opacity (60% gives 2.43:1, under the 3:1 icon minimum), 100% on hover; 44px on touch.
 3. **Focus outlines:** add `focus-visible:outline-primary` where the outline has no color (`IngredientRow`, `CategoryFilterChips`, `RowActionsMenu`).
 4. **`index.css`:** `scroll-padding-top: 5rem`, `touch-action: manipulation`, tap highlight color.
 5. **`index.html`:** add `<meta name="theme-color" content="#f1eadd">`.
