@@ -455,7 +455,7 @@ Replace the duplicate formatters.
 3. **Quantity field:** uses `parseQuantity`, with fraction chips on phones; amounts are shown with `formatKitchenQuantity`.
 4. **Focus management:**
    - Fields stay enabled while a line saves.
-   - After adding, focus returns to the ingredient field.
+   - After adding, the ingredient, quantity and unit fields clear and focus returns to the ingredient field. Today the last ingredient and unit stay selected, which invites a duplicate line.
    - Move buttons keep focus, using `aria-disabled` during the request.
    - After a delete, focus moves to the next row.
    - Changes are announced in a live region.
