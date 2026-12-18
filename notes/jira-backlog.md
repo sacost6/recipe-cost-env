@@ -1406,6 +1406,12 @@ Run the suites again after E1 to E9: some tests will have been rewritten, and ne
    - the register total
 4. **Rollback:** write down the steps.
 
+### E10-9 · Bug · The local pricing service starts with an empty USDA key (S)
+
+**Description:** In `docker-compose.yml`, pricing-service's `environment:` set `USDA_FDC_API_KEY: ${USDA_FDC_API_KEY:-}`. An `environment:` entry overrides `env_file:`, so unless the key was exported in the shell, the container got an empty key and density search returned 503, even with the key in `.env.dev`.
+
+**Status:** fixed on 2026-12-18 on the branch `fix/KAN-360-local-usda-key`. The line is removed, so the key comes from `.env.dev`; a recreated container has it with nothing set in the shell.
+
 ---
 
 ## Parked
