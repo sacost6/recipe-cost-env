@@ -481,7 +481,8 @@ Replace the duplicate formatters.
 1. **Combobox:** the shared ingredient combobox from E2-3, in `AddLineForm`.
 2. **Create inline:** create the ingredient with `POST /api/ingredients` and select it.
 3. **Ranking:** match quality first, then alphabetical. This closes the Low item "dropdown not sorted".
-4. **Tests.**
+4. **Ingredients page form:** make the first price optional, so an ingredient can be added before it has a price, the same as from a recipe. Today `IngredientForm` refuses to save without one ("Price is required in order to calculate recipe costs!").
+5. **Tests.**
 
 ### E3-5 · Story · Create and edit recipes in a drawer (S)
 
