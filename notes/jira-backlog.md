@@ -1280,6 +1280,18 @@ Output: a short decision note.
 3. **Sort:** order ingredient lists by `lower(name)`. The dev database sorts by byte order, which title-casing hides today (see E9-14).
 4. **Tests:** "BBQ sauce" stays as typed; "onion" and "Onion" can't both exist.
 
+### E9-14 · Bug · The retailer list sorts capitals first and includes stores outside the US (S)
+
+**Description:**
+- `retailer.service.ts` orders retailers by `name`, and the dev database sorts by byte order: "BJ's Wholesale Club" comes before "Bashas'", and "CVS Pharmacy" before "Costco".
+- 16 of the 112 seeded retailers don't operate in the US (Carrefour, Coles, Co-op Food, ICA, Loblaws, Marks & Spencer Food, Metro, Morrisons, REWE, Sainsbury's, Sobeys, Tesco, Waitrose, Woolworths, Mercadona, SPAR), while the store form only offers US states.
+
+**Why this design:** the app is for US home cooks first, and the reference-data migration isn't committed or run on dev yet, so the retailers can simply be dropped from its seed.
+
+**Subtasks:**
+1. **Sort:** order by `lower(name)`.
+2. **Seed:** remove the 16 retailers from `reference-data-2026-12.ts`, and update the count in its test.
+3. **Tests.**
 
 ---
 
