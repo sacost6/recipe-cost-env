@@ -1455,6 +1455,22 @@ Run the suites again after E1 to E9: some tests will have been rewritten, and ne
 
 **Status:** fixed on 2026-12-18 on the branch `fix/KAN-360-local-usda-key`. The line is removed, so the key comes from `.env.dev`; a recreated container has it with nothing set in the shell.
 
+### E10-10 · Task · Seed reference data and the session table through migrations (S)
+
+**Description:**
+- Units, ingredient categories and retailers came from hand-run SQL files (`backend/data/*.sql`), so a new database had none.
+- connect-pg-simple only created the session table in development, so a new production database had none and logins failed.
+
+**Status:** done on 2026-12-18 on the backend branch `feat/KAN-377-reference-data-migration`, one commit per subtask.
+
+**Subtasks:**
+1. **Production session table.**
+2. **Reference data file.**
+3. **Migration.**
+4. **Migration tests.**
+5. **Shared ingredient test.**
+6. **Remove the SQL seeds:** the README and the three files.
+
 ---
 
 ## Parked
