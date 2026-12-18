@@ -7,7 +7,6 @@ services:
     environment:
       ASPNETCORE_ENVIRONMENT: Development
       PRICING_SERVICE_TOKEN: ${PRICING_SERVICE_TOKEN:-local-development-pricing-token}
-      USDA_FDC_API_KEY: ${USDA_FDC_API_KEY:-}
     healthcheck:
       test:
         [
