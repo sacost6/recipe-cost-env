@@ -1,6 +1,6 @@
 # Recipe Cost: Jira backlog (draft)
 
-**Status:** draft for review. Nothing is in Jira yet. Target: project **KAN**.
+**Status:** created in Jira project **KAN** on 2026-12-17 (KAN-4 to KAN-355). Jira is now the source of truth; see [Jira keys](#jira-keys). This file keeps the reasoning behind each issue.
 
 **Baseline:** frontend `e14e1e5`, backend `6a49c55`, pricing-service `96b2d31`, kroger-service `a50cef9`, plus the uncommitted conversion work (phases 0 to 2 of [conversion-gaps-plan.md](conversion-gaps-plan.md)).
 
@@ -28,9 +28,9 @@
 | E1 | Design system foundations | M | none |
 | E2 | Product-first catalog | L | E1 |
 | E3 | Core workflow and recipe builder | L | E1, E2 |
-| E4 | Recipe costing for home cooks | M–L | E2, E3 |
-| E5 | Item weights (conversion phase 3) | L | E3 |
-| E6 | Item units (conversion phase 4) | M | E5 |
+| E4 | Recipe costing for home cooks | L | E2, E3 |
+| E5 | Item weights and refuse (conversion phase 3) | L | E3 |
+| E6 | Item units (conversion phase 4) | S | E5 |
 | E7 | Receipts and purchases | L | E2 |
 | E8 | Product label data (conversion phase 5) | M | E2, E5 |
 | E9 | Cleanup: remaining screens and bugs | M | E1 |
@@ -38,11 +38,40 @@
 
 E1 and the backend tasks of E2 (E2-1, E2-4) can run in parallel.
 
+### Jira keys
+
+Each Jira summary starts with its draft ID ("E3-1 · …"), so references like "the E3-1 drawer" can be searched for. KAN has no Bug type, so the draft's Bugs are Tasks labelled `bug`. Sizes are labels: `size-s`, `size-m`, `size-l`.
+
+| Epic | Epic key | Stories, tasks and bugs | Subtasks |
+|---|---|---|---|
+| E1 | KAN-4 | E1-1 to E1-6 = KAN-14 to KAN-19 | KAN-76 to KAN-109 |
+| E2 | KAN-5 | E2-1 to E2-5 = KAN-20 to KAN-24 | KAN-110 to KAN-138 |
+| E3 | KAN-6 | E3-1 to E3-7 = KAN-25 to KAN-31 | KAN-139 to KAN-180 |
+| E4 | KAN-7 | E4-1 to E4-7 = KAN-32 to KAN-38 | KAN-181 to KAN-215 |
+| E5 | KAN-8 | E5-1 to E5-8 = KAN-39 to KAN-46 | KAN-216 to KAN-252 |
+| E6 | KAN-9 | E6-1 to E6-2 = KAN-47 to KAN-48 | KAN-253 to KAN-259 |
+| E7 | KAN-10 | E7-1 to E7-4 = KAN-49 to KAN-52 | KAN-260 to KAN-276 |
+| E8 | KAN-11 | E8-1 to E8-4 = KAN-53 to KAN-56 | KAN-277 to KAN-289 |
+| E9 | KAN-12 | E9-1 to E9-11 = KAN-57 to KAN-67 | KAN-290 to KAN-328 |
+| E10 | KAN-13 | E10-1 to E10-8 = KAN-68 to KAN-75 | KAN-329 to KAN-355 |
+
+Added on 2026-12-18 (all but E10-10 come from the [click-through](#click-through-2026-12-18)):
+
+| Issue | Key | Subtasks |
+|---|---|---|
+| E5-9 | KAN-356 | KAN-361, KAN-365, KAN-369, KAN-372 |
+| E9-12 | KAN-357 | KAN-362, KAN-366, KAN-370, KAN-373 |
+| E9-13 | KAN-358 | KAN-363, KAN-367, KAN-371, KAN-374 |
+| E9-14 | KAN-359 | KAN-364, KAN-368, KAN-375 |
+| E10-9 | KAN-360 | none |
+| E10-10 | KAN-377 | KAN-378 to KAN-383 |
+| E3-4 (new subtask) | KAN-28 | KAN-376, "Ingredients page form" |
+
 ### Why this order
 
 1. **E1 comes first** because E2 and E3 build the Products page, the "Log a price" drawer, the recipe builder and the recipe drawer. Built on today's mixed styles, each of these would need migrating again later. Ten audit findings also live in shared code, so fixing them once fixes every screen.
 2. **E2 comes before the rest of the product work** because it changes the data model under the "Log a price" drawer, product choice, receipts and label data.
-3. **E3 comes before E5 and E6** because those add controls to recipe lines (size picker, "can't convert" drawer, "Check unit"). With the builder rebuilt first, they're added once.
+3. **E3 comes before E5 and E6** because those add controls to recipe lines (size picker, "can't convert" drawer, trimmed-weight option) and units to its unit picker. With the builder rebuilt first, they're added once.
 
 ## Fixed once
 
@@ -83,6 +112,34 @@ Audit and ux-fixes items that a bigger issue closes, so none of them is fixed tw
 | ux #11 recipe form inline | E3-5 |
 | ux #12 formatting, landing page | E1-6, E9-10 |
 | Pricing: `missing_price` names an unordered `candidates[0]` | E4-2 |
+
+## Click-through, 2026-12-18
+
+A Playwright run of the uncommitted work on the local stack, against the dev database, at 1280px and 390px. The full flow works and the costs checked out by hand. Each finding went to an existing issue where one already rewrites that code, and to a new issue otherwise.
+
+| Finding | Goes to |
+|---|---|
+| A $0.00 price is accepted and counts as priced | E9-2 |
+| Prices can't be edited or deleted | E3-2 |
+| An empty recipe reads "$0.00 · Complete" | E9-1 |
+| Recipe builder overflows its card at 1280px and 390px | E3-3 |
+| The recipe builder keeps the last ingredient and unit selected after adding a line | E3-3 (updated) |
+| The products table at 390px | E2-2 |
+| "Log a price" doesn't preselect the user's only store | E3-1 |
+| The dashboard checklist's order | E3-6 |
+| The ingredient dropdown isn't sorted | E3-4 |
+| "Add ingredient" refuses to save without a price | E3-4 (updated) |
+| Login and registration land on `/ingredients`, and ignore the page asked for | E9-5 (updated) |
+| The Privacy link is `#privacy` | E9-6 |
+| Two "Add product" buttons on an ingredient with no products, and one wraps | E9-6 (updated) |
+| Dashboard counts show as "01" | E9-8 (updated) |
+| "Checking your session.." | E9-11 (updated) |
+| The Stores count stays 0 after adding a store; lists are fetched many times per page | E9-12 (new) |
+| Ingredient names are rewritten in title case | E9-13 (new) |
+| The retailer list sorts capitals first and includes non-US retailers | E9-14 (new) |
+| No way to enter a density when USDA has no match | E5-9 (new) |
+| The local pricing service gets an empty USDA key | E10-9 (new, fixed) |
+| ZIP isn't required when adding a store | Not a bug: `OptionalStoreLocationRegion` made `postal_code` optional on purpose |
 
 ---
 
@@ -194,7 +251,7 @@ This is audit H10.
 
 **Subtasks:**
 1. **`Button`:** focus-visible outline per DESIGN.md §6; `min-h-11 sm:min-h-9`; remove the unused `outline` variant; make `destructive` red-700.
-2. **`RowActionsMenu`:** always visible at about 60% opacity, 100% on hover; 44px on touch.
+2. **`RowActionsMenu`:** always visible at 75% opacity (60% gives 2.43:1, under the 3:1 icon minimum), 100% on hover; 44px on touch.
 3. **Focus outlines:** add `focus-visible:outline-primary` where the outline has no color (`IngredientRow`, `CategoryFilterChips`, `RowActionsMenu`).
 4. **`index.css`:** `scroll-padding-top: 5rem`, `touch-action: manipulation`, tap highlight color.
 5. **`index.html`:** add `<meta name="theme-color" content="#f1eadd">`.
@@ -363,7 +420,7 @@ Replace the duplicate formatters.
 
 **Description:** Make the main loop fast: add a recipe, type its ingredients, log prices from any screen, and fix mistakes. This includes rebuilding the recipe builder for phones and keyboards.
 
-**Why this design:** E5 and E6 add controls to recipe lines: the size picker, the "can't convert" drawer and "Check unit". Rebuilding the builder first means those controls are added once, to the new builder.
+**Why this design:** E5 and E6 add controls to recipe lines: the size picker, the "can't convert" drawer, the trimmed-weight option and new units. Rebuilding the builder first means those controls are added once, to the new builder.
 
 **Done when:**
 - A new user can go from no data to a costed recipe on a phone without leaving the recipe page for more than one price entry.
@@ -438,7 +495,7 @@ Replace the duplicate formatters.
 3. **Quantity field:** uses `parseQuantity`, with fraction chips on phones; amounts are shown with `formatKitchenQuantity`.
 4. **Focus management:**
    - Fields stay enabled while a line saves.
-   - After adding, focus returns to the ingredient field.
+   - After adding, the ingredient, quantity and unit fields clear and focus returns to the ingredient field. Today the last ingredient and unit stay selected, which invites a duplicate line.
    - Move buttons keep focus, using `aria-disabled` during the request.
    - After a delete, focus moves to the next row.
    - Changes are announced in a live region.
@@ -464,7 +521,8 @@ Replace the duplicate formatters.
 1. **Combobox:** the shared ingredient combobox from E2-3, in `AddLineForm`.
 2. **Create inline:** create the ingredient with `POST /api/ingredients` and select it.
 3. **Ranking:** match quality first, then alphabetical. This closes the Low item "dropdown not sorted".
-4. **Tests.**
+4. **Ingredients page form:** make the first price optional, so an ingredient can be added before it has a price, the same as from a recipe. Today `IngredientForm` refuses to save without one ("Price is required in order to calculate recipe costs!").
+5. **Tests.**
 
 ### E3-5 · Story · Create and edit recipes in a drawer (S)
 
@@ -548,7 +606,7 @@ Replace the duplicate formatters.
 
 **Description:**
 - Price each recipe line with the product the cook actually buys.
-- Say plainly when a substitute product or an old price was used.
+- Say plainly when a substitute product or an old price was used, and prompt the cook to update prices over a month old.
 - Show what the cook would pay at the register.
 - Cost of what the recipe uses stays the headline number.
 
@@ -560,6 +618,7 @@ Replace the duplicate formatters.
 - A recipe uses the cook's usual products.
 - A substitute is always labelled.
 - The cost summary shows both cost per serving and the register total.
+- Prices over a month old at the home store are listed on the dashboard, and each can be updated in one tap.
 
 ### E4-1 · Story · Mark my usual product for an ingredient (M)
 
@@ -661,7 +720,7 @@ A preview lists the packages to buy.
 
 **Description:**
 - Each line shows its price date, and "chain price" when the price was recorded for the retailer rather than this store.
-- The summary counts prices older than 90 days.
+- The summary counts prices over a month old.
 
 **Why this design:**
 - "Newest price wins" stays. Prices change over time more than they differ between stores in one chain, and keeping the rule needs no logic change.
@@ -671,7 +730,7 @@ A preview lists the packages to buy.
 **Subtasks:**
 1. **Backend:** include `recordedAt` and whether the price is chain-wide in each line's result.
 2. **Recipe line:** shows "Mar 3 · chain price".
-3. **Summary:** "2 prices are over 90 days old", with the 90 days kept in one constant.
+3. **Summary:** "2 prices are over a month old", with the 30 days kept in one backend constant that E4-7 also uses.
 4. **Tests.**
 
 ### E4-6 · Story · Compare a recipe's cost across my stores (M)
@@ -694,21 +753,57 @@ A preview lists the packages to buy.
 3. **UI:** stores as a list (`ListRow`) with coverage, "3 of 14 priced".
 4. **Tests.**
 
+### E4-7 · Story · Prompt me to update prices over a month old (M)
+
+**As a home cook,** I want to be reminded which prices are out of date, so my recipe costs stay current.
+
+**Description:**
+- A price is out of date when it's the one a recipe would use at a store and it was recorded more than a month ago.
+- Only products the cook's recipes use count: the usual product when one is set (E4-1), otherwise every product linked to an ingredient a recipe uses.
+- **Dashboard:** "4 prices are over a month old" at the home store, listing each product with its last price and date, oldest first. Each row has:
+  - **Update:** opens "Log a price" (E3-1) with the product and store filled in.
+  - **Still $3.29:** records the same price dated today, in one tap.
+- **Recipe page:** a line priced with an out-of-date price shows "Update price" next to its date (E4-5), at whichever store the recipe is priced for.
+
+**Why this design:**
+- **One month:** grocery prices change often, and most home cooks shop at least monthly, so a month-old price can be refreshed on the next trip.
+- **The same threshold as E4-5:** "old" means one thing everywhere in the app.
+- **Home store on the dashboard:** home cooks mostly shop at one store. Old prices at stores they rarely visit would keep nagging, with no trip coming to update them. The recipe page still flags them when that store is selected.
+- **"Still $3.29" logs a new price:** newest price wins, and the history stays true, because the cook saw that price today. No extra "confirmed" column is needed.
+- **In place, not a pop-up or email:** the prompt sits where the cook already looks, and works from the store aisle.
+
+**Subtasks:**
+1. **Threshold:** use E4-5's constant.
+2. **Endpoint:** `GET /api/prices/out-of-date`, for the home store: product, store, last price and date.
+3. **Line results:** each priced line says whether its price is out of date.
+4. **Dashboard panel:** the list, next to "Latest prices", with Update and "Still $X".
+5. **Recipe line:** "Update price" on out-of-date lines.
+6. **Tests:**
+   - 29 and 31 days old.
+   - Only the home store on the dashboard.
+   - Only products recipes use, and only the usual product when one is set.
+   - "Still $3.29" creates a price dated today, and the product leaves the list.
+
 ---
 
-## E5. Item weights (conversion phase 3)
+## E5. Item weights and refuse (conversion phase 3)
 
-**Description:** Price recipes that count items ("1 onion", "1 can tomatoes") against products sold by weight, by volume or by the package.
+**Description:** Price recipes that count items ("1 onion", "1 can tomatoes") against products sold by weight, by volume or by the package. Apply refuse by what a line's amount describes, not by the route it converts through.
 
 **Why this design:**
 - The size and refuse decisions in conversion-gaps-plan.md apply.
 - Item weights follow the same pattern as densities: shared USDA defaults, a user override, and the same order of use. That gives users one rule to learn and reuses the density code.
+- **E5-7 comes before E5-3:** both change the unit graph, and E5-3's item weights join grams as bought. With the edible and as-bought weight nodes in place first, the count edges are added to the right node once.
+
+**Order:** E5-1, E5-2 and E5-7 can run in parallel. E5-3 needs E5-1 and E5-7. E5-8 needs E5-7 and E3-3.
 
 **Done when:**
 - "1 can tomatoes" against a 28 oz can costs one can.
 - "1 onion" against a 3 lb bag costs about 122 g of it.
 - "1 large onion" on one line costs 167 g.
 - A medium banana is priced on 184 g.
+- "1 cup onion" costs the same through USDA's density and through the ingredient's own cup-to-gram conversion.
+- "300 g onion" marked as trimmed is priced on 333 g.
 
 ### E5-1 · Task · Item weight table and shared defaults (M)
 
@@ -757,7 +852,7 @@ Seed shared defaults for global ingredients.
 **As a home cook,** I want "1 onion" priced against a 3 lb bag.
 
 **Description:**
-- The unit graph converts a count to grams, then to the package unit. When the package is sold by volume, it goes through density.
+- The unit graph converts a count to grams as bought (E5-7), then to the package unit. When the package is sold by volume, it goes through density.
 - When a line names no size and the ingredient has no medium, the size rule applies by direction:
   - The larger size when the recipe counts items.
   - The lighter size when the product is sold by the item.
@@ -771,7 +866,7 @@ Seed shared defaults for global ingredients.
 3. **Size rule:** the direction rule when no size is named and there's no medium.
 4. **Missing weight:** report `item_weight` on skipped products, and `itemWeightNeeded` in the backend.
 5. **Conversion check:** includes item-weight routes.
-6. **Tests:** the four "Done when" cases of this epic, plus the direction rule.
+6. **Tests:** the first four "Done when" cases of this epic, plus the direction rule.
 
 ### E5-4 · Story · See and change the item size on a recipe line (M)
 
@@ -816,6 +911,68 @@ Saving creates the user's item weight.
 2. **Status:** from the conversion check, not a separate copy of the rules.
 3. **Tests.**
 
+### E5-7 · Task · Edible and as-bought weights in the unit graph (M)
+
+**Description:** Apply refuse once, where an amount of edible food becomes an amount to buy, whatever route a line takes. Today refuse is folded into the density edge. The ingredient's own conversions are tried before density, so an ingredient with both skips refuse: its "1 cup onion" costs less than another's that converts by density alone.
+- The graph gets two weight nodes, edible grams and grams as bought, joined by one refuse edge: edible grams ÷ (1 − refuse) is grams as bought.
+- Density joins millilitres to edible grams, at USDA's edible g/mL.
+- The ingredient's own conversions between a volume unit and a weight unit join the volume unit to edible grams.
+- Weight units, products and (from E5-3) item weights join grams as bought. The ingredient's other conversions are taken as written.
+
+**Why this design:**
+- **Not refuse on every unit:** "1 onion" and "2 lb potatoes, peeled" already describe what's bought, so refuse would be counted twice.
+- **Not refuse on no unit:** "1 cup diced onion" would be 10% low.
+- **Nodes, not adjusted factors:** where an amount enters the graph says whether it's edible, so a new route can't skip refuse or apply it twice. E5-3's count edges and E5-8's trimmed weights use the same nodes.
+
+**Subtasks:**
+1. **Unit graph:** the edible weight node and the refuse edge. Density moves onto the edible node and is no longer divided by the edible share.
+2. **Own conversions:** volume-to-weight conversions join edible grams.
+3. **Docs:** update the `UnitGraph` remarks and diagram.
+4. **Tests:**
+   - "1 cup onion" costs the same by density and by its own conversion.
+   - Weight against weight is unchanged.
+   - A weight line against a product sold by volume gets the edible volume.
+   - 0% refuse changes nothing.
+
+### E5-8 · Story · Mark a weight as trimmed on a recipe line (S)
+
+**As a home cook,** I want "300 g peeled potatoes" priced on the potatoes I have to buy.
+
+**Description:**
+- Weight lines get "Weighed after peeling or trimming", shown only when the ingredient's refuse is above 0.
+- A marked line starts at edible grams, so 300 g of onion at 10% refuse is priced on 333 g.
+- Lines start unmarked.
+
+**Why this design:**
+- **As bought by default:** a weight can mean either amount, and US home recipes usually give it as bought ("1 lb carrots, peeled"). The plan's "overstate when unsure" rule is for missing data, and here the usual meaning is known.
+- **On the line:** the same ingredient is weighed both ways in different recipes, as with the item size in E5-4.
+
+**Subtasks:**
+1. **Migration:** add `recipe_ingredients.weight_is_edible`, not null, default false.
+2. **Line endpoints and pricing request:** accept and send it.
+3. **Calculator:** a marked weight line starts at edible grams. The flag is ignored on volume and count lines.
+4. **Control:** on the line row and edit drawer from E3-3, next to the size control from E5-4.
+5. **Tests.**
+
+### E5-9 · Story · Enter a density by hand when USDA has no match (M)
+
+**As a home cook,** I want to type in what a cup of my ingredient weighs when USDA doesn't list it.
+
+**Description:**
+- The density drawer gets "Enter it yourself": "1 [cup ▾] weighs [ ] g".
+- The ingredient page and recipe lines show the source as "Entered by you", next to "USDA default" and confirmed USDA portions.
+- Today a density can only come from a USDA portion: `saveIngredientDensitySchema` requires `fdcId` and `portionId`. USDA has no cocoa nibs, and its top result is "Oil, cocoa butter", so the only way to price that line is to confirm the wrong food.
+
+**Why this design:**
+- A cook can weigh a cup on a kitchen scale in a minute, and that's more accurate than a near-miss USDA food.
+- It sits in E5 because E5 reworks the same drawer and the same ingredient page sections.
+
+**Subtasks:**
+1. **Backend:** accept a volume unit and a weight in grams as well as a USDA portion, and record the source.
+2. **Drawer:** the "Enter it yourself" form, with field errors.
+3. **Source label:** "Entered by you" on the ingredient page and recipe lines.
+4. **Tests.**
+
 ---
 
 ## E6. Item units (conversion phase 4)
@@ -824,7 +981,7 @@ Saving creates the user's item weight.
 
 **Why this design:** specific count units convert only through grams, never through "each", because a clove isn't a head. Only "ea" and "doz" multiply directly.
 
-**Done when:** "2 cloves garlic" against garlic sold by the head is priced by weight, and every flagged "ea" line has been reviewed or confirmed.
+**Done when:** "2 cloves garlic" against garlic sold by the head is priced by weight.
 
 ### E6-1 · Task · Add specific count units (S)
 
@@ -849,24 +1006,6 @@ Saving creates the user's item weight.
 1. **Seed data:** with a down migration.
 2. **Calculator:** the specific unit goes to grams, then to the package unit.
 3. **Tests:** two cloves of garlic against garlic sold by the head.
-
-### E6-3 · Story · Review ambiguous "ea" lines (M)
-
-**As a home cook,** I want to know which old lines may be priced wrong now that better units exist.
-
-**Description:**
-- Lines measured in "ea" whose ingredient now has a specific unit with a known weight show "Check unit".
-- The recipe and the dashboard count the lines to review.
-- The flag clears when the user picks a unit or confirms "ea".
-
-**Why this design:** the decision in conversion-gaps-plan.md is to prompt rather than change lines silently, because "1 ea garlic" may really mean a head.
-
-**Subtasks:**
-1. **Migration:** add a nullable `recipe_ingredients.unit_confirmed_at`.
-2. **Backend:** a flag on each line and a count per recipe.
-3. **Recipe line:** "Check unit" with a quick unit picker and a "Keep ea" button.
-4. **Counts:** on the recipe and the dashboard.
-5. **Tests.**
 
 ---
 
@@ -1027,13 +1166,14 @@ Output: a short decision note.
 
 ### E9-2 · Bug · $0.00 prices count as real prices (S)
 
-**Description:** The backend accepts a price of 0. Kosher salt at $0.00/g shows as "Best price" and counts as priced (H4). E3-1 already blocks $0.00 in the form, so this issue covers the backend and existing data.
+**Description:** The backend accepts a price of 0. Kosher salt at $0.00/g shows as "Best price" and counts as priced (H4). E3-1 already blocks $0.00 in the form, so this issue covers the backend.
+
+**Why this design:** with no real data to clean up, stopping $0 from being stored is enough. The screens need no special case for it.
 
 **Subtasks:**
-1. **Backend:** require a manual price above 0 in the schema.
-2. **Best price:** ignore zero prices in `useIngredientPriceOverview`.
-3. **Recipe line:** a $0.00 cost shows "$0.00 price. Check it."
-4. **Tests.**
+1. **Schema:** require a price above 0, for manual and Kroger prices alike.
+2. **Database:** change `chk_product_price_nonnegative` from `price >= 0` to `price > 0`. The migration deletes any $0 rows first, so it runs on test databases.
+3. **Tests.**
 
 ### E9-3 · Bug · Price failures repeat on every row and can't be retried (S)
 
@@ -1059,7 +1199,9 @@ Output: a short decision note.
 
 ### E9-5 · Bug · After logging in, users don't return to the page they asked for (S)
 
-**Description:** `RequireAuth` redirects to `/login` without the requested page, so after logging in, users always land on the dashboard.
+**Description:**
+- `RequireAuth` redirects to `/login` without the requested page.
+- After logging in or registering, users always land on `/ingredients` (`LoginPage` and `RegistrationPage` both redirect there), so a new user never sees the dashboard and its setup checklist.
 
 **Subtasks:**
 1. **`RequireAuth`:** pass `state={{ from: location }}`.
@@ -1073,14 +1215,14 @@ Output: a short decision note.
 - "Change email" looks clickable but does nothing.
 - "Add a product" on an ingredient row looks like an action but is plain text.
 - The empty recipe list's "Go to ingredients" competes with "Add recipe", and the search field shows with no recipes.
-- The ingredient page may still show two "Add product" buttons (ux #9).
+- An ingredient with no products shows two "Add product" buttons, one in the Products card and one under Costing status (ux #9, confirmed on 2026-12-18). At 1280px the Products card's button wraps onto two lines.
 
 **Subtasks:**
 1. **Footer:** real links for signed-in users; "How it works" and a `/privacy` page for signed-out users.
 2. **"Change email":** hide it until it's built.
 3. **"Add a product":** make it a real action.
 4. **Recipe empty state:** one action, and no search field until recipes exist.
-5. **ux #9:** check it, and fix it if it's still present.
+5. **ux #9:** keep one "Add product" button, on one line.
 
 ### E9-7 · Story · Keep search and filters in the URL (S)
 
@@ -1099,11 +1241,12 @@ Output: a short decision note.
 - Move the Stores page, the Account page, the dashboard panels and the ingredient search field onto the E1 components.
 - Clear the remaining DESIGN.md §9 rows: off-palette colors, heading roles, label and control variants, `shadow-sm` cards, page spacing.
 - On the dashboard, drop the store from "Latest prices", since the store picker already filters it (ux #12).
+- On the dashboard, show counts as plain numbers: `OverviewPanels` passes `padded` to `CountUp`, so one recipe reads "01".
 
 **Subtasks:**
 1. **Stores page.**
 2. **Account page.**
-3. **Dashboard panels:** including the store picker and "Latest prices".
+3. **Dashboard panels:** including the store picker, "Latest prices" and unpadded counts.
 4. **Ingredients page search:** use `Input`, which gives it the `input-border` outline (Medium #8).
 5. **Off-palette colors:** run the DESIGN.md §9 check until it prints nothing.
 
@@ -1140,17 +1283,59 @@ Output: a short decision note.
 ### E9-11 · Task · Text and attribute sweep (S)
 
 **Description:** The audit's remaining Low items:
-- "..." instead of "…"
+- "..." instead of "…", and "Checking your session.." (two dots) in `RequireAuth`, shown on every full page load
 - `tracking-wide` instead of the system's tracking values
 - bold weights on monospaced text
 - missing `name` and `autoComplete="off"` on fields that aren't for login
 - long recipe titles without `text-balance`
 
 **Subtasks:**
-1. **Ellipses:** the files listed in audit Low.
+1. **Ellipses:** the files listed in audit Low, and `RequireAuth`.
 2. **Tracking and mono weights.**
 3. **Field attributes.**
 4. **Recipe titles:** `text-balance break-words`.
+
+### E9-12 · Bug · Nav counts go stale, and every page change downloads three full lists (M)
+
+**Description:**
+- `Header` fetches the full ingredient, recipe and store lists on every navigation (`location.key`), only to count them.
+- So the counts only change when the page does. After adding a store on the Stores page, the nav still says "Stores 0" until you go to another page.
+- Pages also fetch their own copies of the same lists. Over a couple of page loads, the click-through counted 11 store-list, 9 ingredient-list and 9 recipe-list requests. StrictMode runs effects twice in development, so a production build makes about half as many, which is still several per page.
+
+**Why this design:** counting needs one small query, not three full lists, and the counts only change when the user creates or deletes something.
+
+**Subtasks:**
+1. **Counts endpoint:** returns the three counts in one query.
+2. **Header:** loads the counts once per session, and refreshes them after a create or delete.
+3. **Duplicate fetches:** measure them in a production build, and share the store list between the components that each fetch it.
+4. **Tests.**
+
+### E9-13 · Bug · Ingredient names are rewritten in title case (S)
+
+**Description:**
+- `ingredient.service.ts` saves every new name through `toTitleCase`, which lowercases it first: "Cocoa nibs" becomes "Cocoa Nibs", "BBQ sauce" becomes "Bbq Sauce", and "half-and-half" becomes "Half-And-Half".
+- Shared ingredients use sentence case ("All-purpose flour"), so the user's own ingredients look different next to them.
+
+**Why this design:** the title-casing also does a job. The unique indexes on `(user_id, name)` and `(name)` are case-sensitive, so it's what stops "onion" and "Onion" from both being saved. Case-insensitive indexes do that job without rewriting names.
+
+**Subtasks:**
+1. **Save names as typed:** trimmed, with repeated spaces collapsed.
+2. **Database:** replace `uq_ingredients_private_name` and `uq_ingredients_shared_name` with indexes on `lower(name)`.
+3. **Sort:** order ingredient lists by `lower(name)`. The dev database sorts by byte order, which title-casing hides today (see E9-14).
+4. **Tests:** "BBQ sauce" stays as typed; "onion" and "Onion" can't both exist.
+
+### E9-14 · Bug · The retailer list sorts capitals first and includes stores outside the US (S)
+
+**Description:**
+- `retailer.service.ts` orders retailers by `name`, and the dev database sorts by byte order: "BJ's Wholesale Club" comes before "Bashas'", and "CVS Pharmacy" before "Costco".
+- 16 of the 112 seeded retailers don't operate in the US (Carrefour, Coles, Co-op Food, ICA, Loblaws, Marks & Spencer Food, Metro, Morrisons, REWE, Sainsbury's, Sobeys, Tesco, Waitrose, Woolworths, Mercadona, SPAR), while the store form only offers US states.
+
+**Why this design:** the app is for US home cooks first, and the reference-data migration isn't committed or run on dev yet, so the retailers can simply be dropped from its seed.
+
+**Subtasks:**
+1. **Sort:** order by `lower(name)`.
+2. **Seed:** remove the 16 retailers from `reference-data-2026-12.ts`, and update the count in its test.
+3. **Tests.**
 
 ---
 
@@ -1173,6 +1358,8 @@ Output: a short decision note.
 - `LandingReceiptStory` infers literal types from `as const` data in two `useState` calls.
 
 Vite's dev server doesn't type-check, which is why this hasn't shown up (B1).
+
+- backend: two dynamic imports fail with TS2307 under NodeNext
 
 **Subtasks:**
 1. **Fix the errors:** remove or use the import (see E9-10), and type the `useState` calls as `number`.
@@ -1264,6 +1451,28 @@ Run the suites again after E1 to E9: some tests will have been rewritten, and ne
    - a substitute product
    - the register total
 4. **Rollback:** write down the steps.
+
+### E10-9 · Bug · The local pricing service starts with an empty USDA key (S)
+
+**Description:** In `docker-compose.yml`, pricing-service's `environment:` set `USDA_FDC_API_KEY: ${USDA_FDC_API_KEY:-}`. An `environment:` entry overrides `env_file:`, so unless the key was exported in the shell, the container got an empty key and density search returned 503, even with the key in `.env.dev`.
+
+**Status:** fixed on 2026-12-18 on the branch `fix/KAN-360-local-usda-key`. The line is removed, so the key comes from `.env.dev`; a recreated container has it with nothing set in the shell.
+
+### E10-10 · Task · Seed reference data and the session table through migrations (S)
+
+**Description:**
+- Units, ingredient categories and retailers came from hand-run SQL files (`backend/data/*.sql`), so a new database had none.
+- connect-pg-simple only created the session table in development, so a new production database had none and logins failed.
+
+**Status:** done on 2026-12-18 on the backend branch `feat/KAN-377-reference-data-migration`, one commit per subtask.
+
+**Subtasks:**
+1. **Production session table.**
+2. **Reference data file.**
+3. **Migration.**
+4. **Migration tests.**
+5. **Shared ingredient test.**
+6. **Remove the SQL seeds:** the README and the three files.
 
 ---
 
