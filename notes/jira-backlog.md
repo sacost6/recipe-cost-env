@@ -1358,6 +1358,8 @@ Output: a short decision note.
 
 Vite's dev server doesn't type-check, which is why this hasn't shown up (B1).
 
+- backend: two dynamic imports fail with TS2307 under NodeNext
+
 **Subtasks:**
 1. **Fix the errors:** remove or use the import (see E9-10), and type the `useState` calls as `number`.
 2. **Check:** `npm run build` passes.
