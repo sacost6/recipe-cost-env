@@ -30,7 +30,7 @@
 | E3 | Core workflow and recipe builder | L | E1, E2 |
 | E4 | Recipe costing for home cooks | M–L | E2, E3 |
 | E5 | Item weights (conversion phase 3) | L | E3 |
-| E6 | Item units (conversion phase 4) | M | E5 |
+| E6 | Item units (conversion phase 4) | S | E5 |
 | E7 | Receipts and purchases | L | E2 |
 | E8 | Product label data (conversion phase 5) | M | E2, E5 |
 | E9 | Cleanup: remaining screens and bugs | M | E1 |
@@ -59,7 +59,7 @@ Each Jira summary starts with its draft ID ("E3-1 · …"), so references like "
 
 1. **E1 comes first** because E2 and E3 build the Products page, the "Log a price" drawer, the recipe builder and the recipe drawer. Built on today's mixed styles, each of these would need migrating again later. Ten audit findings also live in shared code, so fixing them once fixes every screen.
 2. **E2 comes before the rest of the product work** because it changes the data model under the "Log a price" drawer, product choice, receipts and label data.
-3. **E3 comes before E5 and E6** because those add controls to recipe lines (size picker, "can't convert" drawer, "Check unit"). With the builder rebuilt first, they're added once.
+3. **E3 comes before E5 and E6** because those add controls to recipe lines (size picker, "can't convert" drawer) and units to its unit picker. With the builder rebuilt first, they're added once.
 
 ## Fixed once
 
@@ -380,7 +380,7 @@ Replace the duplicate formatters.
 
 **Description:** Make the main loop fast: add a recipe, type its ingredients, log prices from any screen, and fix mistakes. This includes rebuilding the recipe builder for phones and keyboards.
 
-**Why this design:** E5 and E6 add controls to recipe lines: the size picker, the "can't convert" drawer and "Check unit". Rebuilding the builder first means those controls are added once, to the new builder.
+**Why this design:** E5 and E6 add controls to recipe lines: the size picker, the "can't convert" drawer and new units. Rebuilding the builder first means those controls are added once, to the new builder.
 
 **Done when:**
 - A new user can go from no data to a costed recipe on a phone without leaving the recipe page for more than one price entry.
@@ -841,7 +841,7 @@ Saving creates the user's item weight.
 
 **Why this design:** specific count units convert only through grams, never through "each", because a clove isn't a head. Only "ea" and "doz" multiply directly.
 
-**Done when:** "2 cloves garlic" against garlic sold by the head is priced by weight, and every flagged "ea" line has been reviewed or confirmed.
+**Done when:** "2 cloves garlic" against garlic sold by the head is priced by weight.
 
 ### E6-1 · Task · Add specific count units (S)
 
@@ -866,24 +866,6 @@ Saving creates the user's item weight.
 1. **Seed data:** with a down migration.
 2. **Calculator:** the specific unit goes to grams, then to the package unit.
 3. **Tests:** two cloves of garlic against garlic sold by the head.
-
-### E6-3 · Story · Review ambiguous "ea" lines (M)
-
-**As a home cook,** I want to know which old lines may be priced wrong now that better units exist.
-
-**Description:**
-- Lines measured in "ea" whose ingredient now has a specific unit with a known weight show "Check unit".
-- The recipe and the dashboard count the lines to review.
-- The flag clears when the user picks a unit or confirms "ea".
-
-**Why this design:** the decision in conversion-gaps-plan.md is to prompt rather than change lines silently, because "1 ea garlic" may really mean a head.
-
-**Subtasks:**
-1. **Migration:** add a nullable `recipe_ingredients.unit_confirmed_at`.
-2. **Backend:** a flag on each line and a count per recipe.
-3. **Recipe line:** "Check unit" with a quick unit picker and a "Keep ea" button.
-4. **Counts:** on the recipe and the dashboard.
-5. **Tests.**
 
 ---
 
